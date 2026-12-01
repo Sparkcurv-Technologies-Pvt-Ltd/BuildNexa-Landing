@@ -741,3 +741,30 @@ html::-webkit-scrollbar { display: none; }
   .chain__link { top: 52px; left: 21px; width: 2px; height: calc(100% + var(--gap) - 60px); transform: scaleY(0); transform-origin: top; }
   .chain__foot { grid-template-columns: 1fr; }
 }
+
+/* ---------- Phone and tablet fixes ---------- */
+/* Lead under a section title (Process) needs the same gap as the other section heads */
+.section-head > .section-title + .section-lead { margin-top: 20px; }
+/* The corner slash must not cover "Back to top" */
+.footer__bottom { position: relative; z-index: 1; }
+/* Footer links: same rhythm, but a 34px tap target on touch screens */
+@media (hover: none) {
+  .footer__col ul { gap: 2px; }
+  .footer__col a, .to-top { display: inline-flex; padding-block: 7px; }
+}
+@media (max-width: 900px) {
+  /* Natural-height steps; the sticky console still switches as each step crosses mid-screen */
+  .sol-step, .sol-step:first-child, .sol-step:last-child { min-height: 0; padding-block: 56px; }
+  .about__media { aspect-ratio: 3 / 2; }
+  /* Why: two columns on tablet, cards sized to their content */
+  .bento { grid-template-columns: repeat(2, 1fr); }
+  .bento__item--wide { grid-column: span 2; }
+  .bento__item { min-height: 0; }
+  .bento__item h3 { margin-top: 18px; }
+}
+@media (max-width: 600px) {
+  .bento { grid-template-columns: 1fr; }
+  .bento__item--wide { grid-column: auto; }
+  /* The decorative pulse and bar sit in the top-right corner, over the heading on narrow cards */
+  .bento__viz { display: none; }
+}
