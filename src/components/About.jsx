@@ -6,7 +6,7 @@ export default function About() {
         <div className="container">
           <div className="about__grid">
             <figure className="about__media" data-reveal>
-              <img src="/assets/img/about-frame.webp" width="1200" height="1000" decoding="async" fetchPriority="low"
+              <img src="/assets/img/about-frame.webp" srcSet="/assets/img/about-frame-640.webp 640w, /assets/img/about-frame.webp 1200w" sizes="(max-width: 900px) 100vw, 50vw" width="1200" height="1000" decoding="async" fetchPriority="low"
                    alt="Steel frame of a multi-storey building rising beside two tower cranes"/>
             </figure>
             <div className="about__copy">

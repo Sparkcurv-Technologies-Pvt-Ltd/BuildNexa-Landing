@@ -4,33 +4,51 @@
 export const PAGES = [
   {
     path: "/",
+    name: "BuildNexa",
     title: "BuildNexa — Construction ERP for Projects, Procurement & Finance",
-    description: "BuildNexa is a construction and solar EPC ERP: WBS and daily progress reporting, procure-to-pay, inventory, RA billing, finance and Tally-compatible export — every document tied to one ledger.",
+    description: "Construction and solar EPC ERP: WBS and daily progress, procurement, inventory, RA billing, finance and Tally-compatible export on one ledger.",
   },
   {
     path: "/daily-progress-reporting",
-    title: "Construction Daily Progress Reporting (DPR) & WBS Software | BuildNexa",
-    description: "Run Engineering, Materials and Construction DPR on one WBS. Purchase orders and GRNs update the Materials DPR automatically, and billed subcontract work updates the Construction DPR — nobody re-types site progress.",
+    name: "Daily Progress Reporting",
+    title: "Daily Progress Reporting (DPR) & WBS Software | BuildNexa",
+    description: "Engineering, Materials and Construction DPR on one WBS. Purchase orders, GRNs and billed subcontract work update progress without re-typing.",
   },
   {
     path: "/procurement",
+    name: "Procurement",
     title: "Construction Procurement Software — Indent to Payment | BuildNexa",
-    description: "Materials: Indent → Requisition → RFQ → PO → GRN → Bill → Payment. Subcontracts: Service Requisition → Work Order → JMR → Service Bill. Every line is tied to the WBS and posts to the same ledger.",
+    description: "Procurement from indent to payment and subcontracts from service requisition to service bill, every line tied to the WBS and one ledger.",
   },
   {
     path: "/ra-billing",
+    name: "RA Billing",
     title: "RA Billing Software for Contractors | BuildNexa",
-    description: "RA bills calculated as contract value × cumulative % complete, less what's already been billed. Retention and TDS defaults come from the client master, so nobody re-types them.",
+    description: "RA bills from contract value × cumulative % complete, less what was already billed. Retention and TDS defaults come from the client master.",
   },
   {
     path: "/solar-epc",
+    name: "Solar EPC",
     title: "Solar EPC Project Management Software | BuildNexa",
-    description: "Capture DC/AC capacity on the project and reuse WBS templates from the Setup Library. Engineering, Procurement and Construction progress roll up by weightage into overall % complete, which drives RA billing.",
+    description: "Solar EPC project software: DC/AC capacity, reusable WBS templates, and weighted engineering, procurement and construction progress.",
   },
   {
     path: "/tally-integration",
+    name: "Tally Integration",
     title: "Tally-Integrated Construction ERP | BuildNexa",
-    description: "Ledger & Tally Export writes the period's vouchers as Tally-compatible XML for your statutory auditor, alongside GST tax codes and a TDS register covering sections 194C, 194I, 194J and 194Q.",
+    description: "Export the period's vouchers as Tally-compatible XML, with GST tax codes and a TDS register for sections 194C, 194I, 194J and 194Q.",
+  },
+  {
+    path: "/ai-construction-erp",
+    name: "AI-Powered Features",
+    title: "AI-Powered Construction ERP | BuildNexa",
+    description: "An AI assistant that answers from your live project data, AI invoice reading for service bills, and vendor and client portals.",
+  },
+  {
+    path: "/privacy-policy",
+    name: "Privacy Policy",
+    title: "Privacy Policy | BuildNexa",
+    description: "What buildnexa.io collects through its contact form, Google advertising tag and embedded services, why, and how to have it deleted.",
   },
 ];
 

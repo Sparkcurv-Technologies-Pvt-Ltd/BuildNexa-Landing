@@ -98,7 +98,7 @@ export default function Contact() {
       
             <label className="check">
               <input type="checkbox" name="consent" id="f-consent" required/>
-              <span>I agree to be contacted about my enquiry.</span>
+              <span>I agree to be contacted about my enquiry. <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a></span>
             </label>
             <span className="field__err" id="f-consent-err" aria-live="polite"></span>
       

@@ -14,9 +14,9 @@ function setMeta(selector, create, attr, value) {
 export default function usePageSeo({ path, title, description }) {
   useEffect(() => {
     if (title) document.title = title;
-    const url = `https://buildnexa.io${path === "/" ? "/" : path}`;
+    const url = path && `https://buildnexa.io${path}`;
     setMeta('meta[name="description"]', () => { const m = document.createElement("meta"); m.setAttribute("name", "description"); return m; }, "content", description);
-    setMeta('link[rel="canonical"]', () => { const l = document.createElement("link"); l.setAttribute("rel", "canonical"); return l; }, "href", url);
+    if (url) setMeta('link[rel="canonical"]', () => { const l = document.createElement("link"); l.setAttribute("rel", "canonical"); return l; }, "href", url);
     setMeta('meta[property="og:title"]', () => { const m = document.createElement("meta"); m.setAttribute("property", "og:title"); return m; }, "content", title);
     setMeta('meta[property="og:description"]', () => { const m = document.createElement("meta"); m.setAttribute("property", "og:description"); return m; }, "content", description);
     setMeta('meta[property="og:url"]', () => { const m = document.createElement("meta"); m.setAttribute("property", "og:url"); return m; }, "content", url);

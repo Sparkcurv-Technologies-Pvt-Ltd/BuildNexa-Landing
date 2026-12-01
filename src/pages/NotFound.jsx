@@ -1,12 +1,11 @@
 import usePageSeo from "../hooks/usePageSeo.js";
 
-// Content-level only: the server still returns HTTP 200 for unknown paths (that fix is in
-// nginx, outside this repo), but visitors at least land somewhere useful instead of a blank
-// homepage with no explanation.
+// Prerendered to dist/404.html. The web server must serve that file with status 404 for
+// unknown paths (deploy/nginx.conf does).
 export default function NotFound() {
-  usePageSeo({ path: "/404", title: "Page not found | BuildNexa", description: "That page doesn't exist on buildnexa.io. Here's how to get back to what you were looking for." });
+  usePageSeo({ title: "Page not found | BuildNexa", description: "That page doesn't exist on buildnexa.io. Here's how to get back to what you were looking for." });
   return (
-    <section className="section" aria-labelledby="404-title">
+    <section id="top" className="section page-hero" aria-labelledby="404-title">
       <div className="container">
         <div className="section-head">
           <p className="eyebrow" data-reveal>404</p>
@@ -16,6 +15,7 @@ export default function NotFound() {
         </div>
         <ul className="ticks" data-reveal>
           <li><a href="/">BuildNexa home</a></li>
+          <li><a href="/ai-construction-erp">AI-powered features</a></li>
           <li><a href="/daily-progress-reporting">Daily Progress Reporting & WBS</a></li>
           <li><a href="/procurement">Procurement</a></li>
           <li><a href="/ra-billing">RA Billing</a></li>

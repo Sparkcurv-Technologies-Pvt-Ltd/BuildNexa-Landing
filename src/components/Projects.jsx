@@ -17,7 +17,7 @@ export default function Projects() {
           <div className="work-grid">
             <button className="project" type="button" data-project="0" data-reveal style={{ "--d": "0s" }} aria-haspopup="dialog">
               <div className="project__media"><div className="pv__inner" data-parallax-inner>
-                <img src="/assets/img/work-solar.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Rows of solar panels installed on a large rooftop"/>
+                <img src="/assets/img/work-solar.webp" srcSet="/assets/img/work-solar-640.webp 640w, /assets/img/work-solar.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" decoding="async" alt="Rows of solar panels installed on a large rooftop"/>
               </div></div>
               <div className="project__info">
                 <span className="project__cat">Solar EPC</span>
@@ -28,7 +28,7 @@ export default function Projects() {
       
             <button className="project" type="button" data-project="1" data-reveal style={{ "--d": "0.08s" }} aria-haspopup="dialog">
               <div className="project__media"><div className="pv__inner" data-parallax-inner>
-                <img src="/assets/img/work-highrise.webp" width="1200" height="750" loading="lazy" decoding="async" alt="High-rise building under construction beside a tower crane"/>
+                <img src="/assets/img/work-highrise.webp" srcSet="/assets/img/work-highrise-640.webp 640w, /assets/img/work-highrise.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" decoding="async" alt="High-rise building under construction beside a tower crane"/>
               </div></div>
               <div className="project__info">
                 <span className="project__cat">Construction</span>
@@ -39,7 +39,7 @@ export default function Projects() {
       
             <button className="project" type="button" data-project="2" data-reveal style={{ "--d": "0s" }} aria-haspopup="dialog">
               <div className="project__media"><div className="pv__inner" data-parallax-inner>
-                <img src="/assets/img/work-framing.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Worker in a hard hat on the timber frame of a building"/>
+                <img src="/assets/img/work-framing.webp" srcSet="/assets/img/work-framing-640.webp 640w, /assets/img/work-framing.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" decoding="async" alt="Worker in a hard hat on the timber frame of a building"/>
               </div></div>
               <div className="project__info">
                 <span className="project__cat">Subcontracting</span>
@@ -50,7 +50,7 @@ export default function Projects() {
       
             <button className="project" type="button" data-project="3" data-reveal style={{ "--d": "0.08s" }} aria-haspopup="dialog">
               <div className="project__media"><div className="pv__inner" data-parallax-inner>
-                <img src="/assets/img/work-steel.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Steel reinforcement bars stacked on warehouse shelving"/>
+                <img src="/assets/img/work-steel.webp" srcSet="/assets/img/work-steel-640.webp 640w, /assets/img/work-steel.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="750" loading="lazy" decoding="async" alt="Steel reinforcement bars stacked on warehouse shelving"/>
               </div></div>
               <div className="project__info">
                 <span className="project__cat">Production</span>

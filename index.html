@@ -1,10 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <!-- Google tag (container GTM-5MDSP29H). Must stay first in <head>, and only one per page. -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5MDSP29H"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>BuildNexa — Construction ERP for Projects, Procurement &amp; Finance</title>
-  <meta name="description" content="Construction and solar EPC ERP: WBS and daily progress reports, procure-to-pay, inventory, RA billing and the general ledger, with Tally-compatible export." />
+  <meta name="description" content="Construction and solar EPC ERP: WBS and daily progress, procurement, inventory, RA billing, finance and Tally-compatible export on one ledger." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#2F3540" />
   <link rel="canonical" href="https://buildnexa.io/" />
@@ -29,7 +36,9 @@
   <link rel="apple-touch-icon" href="/assets/buildnexa-icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- media="print" + onload: the font stylesheet loads without holding back the first paint -->
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
   <link rel="preload" as="image" href="/assets/img/hero-video-poster.webp" />
 
   <!-- Entity facts for search and answer engines; keep them identical to what the page and other profiles say.
@@ -68,6 +77,9 @@
         "description": "BuildNexa is a construction ERP for contractors and solar EPC companies. It runs each project's WBS and daily progress report (DPR), procurement from indent to payment, stores and inventory, subcontract work orders, client RA billing and the general ledger in one web app.",
         "featureList": [
           "WBS and daily progress reports (DPR) for engineering, materials and construction",
+          "AI assistant that answers from live project, purchase and finance data",
+          "AI invoice reading that pre-fills service bills",
+          "Vendor and client portals",
           "Excel DPR workbook import",
           "Purchase indents, requisitions, RFQs, purchase orders and GRNs",
           "Three-way match purchase bills, vendor payments and advances",
@@ -86,7 +98,7 @@
   </script>
   <script>document.documentElement.classList.add("js")</script>
 </head>
-<body class="is-loading">
+<body>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>

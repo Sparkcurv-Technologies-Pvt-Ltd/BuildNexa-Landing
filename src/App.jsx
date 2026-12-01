@@ -25,7 +25,7 @@ export default function App({ path = "/" }) {
   const Page = pageFor(path);
 
   return (
-    <Layout>
+    <Layout path={path}>
       <Page />
     </Layout>
   );

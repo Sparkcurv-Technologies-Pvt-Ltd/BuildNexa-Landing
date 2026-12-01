@@ -1,4 +1,4 @@
-export default function Footer() {
+export default function Footer({ home = "", contact = "#contact" }) {
   return (
     <>
       {/* ============ FOOTER ============ */}
@@ -16,11 +16,11 @@ export default function Footer() {
           </div>
           <nav className="footer__col" aria-label="Company">
             <h3>Company</h3>
-            <ul><li><a href="/">Home</a></li><li><a href="#about">About</a></li><li><a href="#why">Why BuildNexa</a></li><li><a href="#process">Process</a></li><li><a href="#work">Projects</a></li><li><a href="#faq">FAQs</a></li><li><a href="#contact">Contact</a></li></ul>
+            <ul><li><a href="/">Home</a></li><li><a href={`${home}#about`}>About</a></li><li><a href={`${home}#why`}>Why BuildNexa</a></li><li><a href={`${home}#process`}>Process</a></li><li><a href={`${home}#work`}>Projects</a></li><li><a href={`${home}#faq`}>FAQs</a></li><li><a href={contact}>Contact</a></li></ul>
           </nav>
-          <nav className="footer__col" aria-label="Services">
-            <h3>Modules</h3>
-            <ul><li><a href="/daily-progress-reporting">Daily Progress Reporting</a></li><li><a href="/procurement">Procurement</a></li><li><a href="/ra-billing">RA Billing</a></li><li><a href="/solar-epc">Solar EPC</a></li><li><a href="/tally-integration">Tally Integration</a></li><li><a href="#services">Inventory &amp; Stores</a></li><li><a href="#services">Finance &amp; Accounting</a></li></ul>
+          <nav className="footer__col" aria-label="Highlights">
+            <h3>Highlights</h3>
+            <ul><li><a href="/ai-construction-erp#assistant">AI Assistant</a></li><li><a href="/ai-construction-erp#invoices">AI Invoice Reading</a></li><li><a href="/ai-construction-erp#portals">Vendor &amp; Client Portals</a></li><li><a href="/daily-progress-reporting">Daily Progress Reporting</a></li><li><a href="/procurement">Procurement</a></li><li><a href="/ra-billing">RA Billing</a></li><li><a href="/solar-epc">Solar EPC</a></li><li><a href="/tally-integration">Tally Integration</a></li></ul>
           </nav>
           <div className="footer__col">
             <h3>Stay in the loop</h3>
@@ -37,6 +37,7 @@ export default function Footer() {
       
         <div className="footer__bottom">
           <p>© <span data-year>2026</span> BuildNexa. All rights reserved.</p>
+          <a href="/privacy-policy">Privacy Policy</a>
           <a href="#top" className="to-top">Back to top <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>

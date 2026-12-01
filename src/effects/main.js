@@ -60,33 +60,8 @@ function block1() {
     return { el, words: $$(".scrub-word", el) };
   });
 
-  /* ----------------------------------------------------------------------
-     Loader → then start reveals
-     ---------------------------------------------------------------------- */
-  const loader = $(".loader");
-  const countEl = $("[data-loader-count]");
-  function finishLoading() {
-    document.body.classList.remove("is-loading");
-    setTimeout(startReveals, reduceMotion ? 0 : 350);
-  }
-  if (reduceMotion || !loader) {
-    finishLoading();
-  } else {
-    const duration = 1100;
-    const t0 = performance.now();
-    let fontsReady = false;
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => (fontsReady = true));
-    setTimeout(() => (fontsReady = true), 2500); // never wait forever on fonts
-    const tick = (now) => {
-      const p = clamp((now - t0) / duration, 0, fontsReady ? 1 : 0.92);
-      const eased = 1 - Math.pow(1 - p, 3);
-      const n = Math.round(eased * 100);
-      countEl.textContent = String(n).padStart(2, "0");
-      if (p < 1) requestAnimationFrame(tick);
-      else setTimeout(finishLoading, 150);
-    };
-    requestAnimationFrame(tick);
-  }
+  // Deferred one frame: everything startReveals relies on below is declared by then.
+  requestAnimationFrame(startReveals);
 
   /* ----------------------------------------------------------------------
      Reveal on scroll + counters

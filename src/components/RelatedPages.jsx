@@ -1,4 +1,5 @@
 const ALL = [
+  { href: "/ai-construction-erp", label: "AI-powered features" },
   { href: "/daily-progress-reporting", label: "Daily Progress Reporting & WBS" },
   { href: "/procurement", label: "Procurement" },
   { href: "/ra-billing", label: "RA Billing" },

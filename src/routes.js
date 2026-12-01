@@ -4,6 +4,8 @@ import Procurement from "./pages/Procurement.jsx";
 import RaBilling from "./pages/RaBilling.jsx";
 import SolarEpc from "./pages/SolarEpc.jsx";
 import TallyIntegration from "./pages/TallyIntegration.jsx";
+import AiFeatures from "./pages/AiFeatures.jsx";
+import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
 // Every route here needs an entry in src/seo.js (title/description) and in
@@ -15,6 +17,8 @@ export const ROUTES = {
   "/ra-billing": RaBilling,
   "/solar-epc": SolarEpc,
   "/tally-integration": TallyIntegration,
+  "/ai-construction-erp": AiFeatures,
+  "/privacy-policy": PrivacyPolicy,
 };
 
 export function pageFor(path) {

@@ -14,7 +14,7 @@ export default function Modules() {
       
           <div className="service-grid">
             <article className="service-card" data-reveal style={{ "--d": "0s" }}>
-              <figure className="service-card__media"><img src="/assets/img/svc-cranes.webp" width="800" height="500" loading="lazy" decoding="async" alt="Tower cranes against an evening sky over a construction site"/></figure>
+              <figure className="service-card__media"><img src="/assets/img/svc-cranes.webp" srcSet="/assets/img/svc-cranes-480.webp 480w, /assets/img/svc-cranes.webp 800w" sizes="(max-width: 760px) 100vw, 400px" width="800" height="500" loading="lazy" decoding="async" alt="Tower cranes against an evening sky over a construction site"/></figure>
               <div className="service-card__body">
                 <span className="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><rect x="5" y="10" width="4" height="11"/><rect x="10" y="6" width="4" height="15"/><rect x="15" y="3" width="4" height="18"/></svg></span>
                 <h3>Projects &amp; DPR</h3>
@@ -23,7 +23,7 @@ export default function Modules() {
               </div>
             </article>
             <article className="service-card" data-reveal style={{ "--d": "0.06s" }}>
-              <figure className="service-card__media"><img src="/assets/img/svc-laptop.webp" width="800" height="500" loading="lazy" decoding="async" alt="Laptop on a job site showing a 3D structural model"/></figure>
+              <figure className="service-card__media"><img src="/assets/img/svc-laptop.webp" srcSet="/assets/img/svc-laptop-480.webp 480w, /assets/img/svc-laptop.webp 800w" sizes="(max-width: 760px) 100vw, 400px" width="800" height="500" loading="lazy" decoding="async" alt="Laptop on a job site showing a 3D structural model"/></figure>
               <div className="service-card__body">
                 <span className="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6M9 11h4"/></svg></span>
                 <h3>Finance &amp; Accounting</h3>
@@ -32,7 +32,7 @@ export default function Modules() {
               </div>
             </article>
             <article className="service-card" data-reveal style={{ "--d": "0.12s" }}>
-              <figure className="service-card__media"><img src="/assets/img/svc-team.webp" width="800" height="500" loading="lazy" decoding="async" alt="Site team in hard hats reviewing work together"/></figure>
+              <figure className="service-card__media"><img src="/assets/img/svc-team.webp" srcSet="/assets/img/svc-team-480.webp 480w, /assets/img/svc-team.webp 800w" sizes="(max-width: 760px) 100vw, 400px" width="800" height="500" loading="lazy" decoding="async" alt="Site team in hard hats reviewing work together"/></figure>
               <div className="service-card__body">
                 <span className="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H7"/><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg></span>
                 <h3>Procurement</h3>
@@ -41,7 +41,7 @@ export default function Modules() {
               </div>
             </article>
             <article className="service-card" data-reveal style={{ "--d": "0s" }}>
-              <figure className="service-card__media"><img src="/assets/img/svc-blueprints.webp" width="800" height="500" loading="lazy" decoding="async" alt="Laptop and construction drawings on a desk"/></figure>
+              <figure className="service-card__media"><img src="/assets/img/svc-blueprints.webp" srcSet="/assets/img/svc-blueprints-480.webp 480w, /assets/img/svc-blueprints.webp 800w" sizes="(max-width: 760px) 100vw, 400px" width="800" height="500" loading="lazy" decoding="async" alt="Laptop and construction drawings on a desk"/></figure>
               <div className="service-card__body">
                 <span className="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
                 <h3>Clients &amp; Billing</h3>
@@ -50,7 +50,7 @@ export default function Modules() {
               </div>
             </article>
             <article className="service-card" data-reveal style={{ "--d": "0.06s" }}>
-              <figure className="service-card__media"><img src="/assets/img/svc-city-cranes.webp" width="800" height="500" loading="lazy" decoding="async" alt="City skyline with several tower cranes at work"/></figure>
+              <figure className="service-card__media"><img src="/assets/img/svc-city-cranes.webp" srcSet="/assets/img/svc-city-cranes-480.webp 480w, /assets/img/svc-city-cranes.webp 800w" sizes="(max-width: 760px) 100vw, 400px" width="800" height="500" loading="lazy" decoding="async" alt="City skyline with several tower cranes at work"/></figure>
               <div className="service-card__body">
                 <span className="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l6 4V9l6 4V5h4v16z"/><path d="M8 17h2M14 17h2"/></svg></span>
                 <h3>Assets, Plant &amp; Production</h3>
@@ -59,7 +59,7 @@ export default function Modules() {
               </div>
             </article>
             <article className="service-card" data-reveal style={{ "--d": "0.12s" }}>
-              <figure className="service-card__media"><img src="/assets/img/svc-field.webp" width="800" height="500" loading="lazy" decoding="async" alt="Site engineer in a white hard hat and high-visibility vest"/></figure>
+              <figure className="service-card__media"><img src="/assets/img/svc-field.webp" srcSet="/assets/img/svc-field-480.webp 480w, /assets/img/svc-field.webp 800w" sizes="(max-width: 760px) 100vw, 400px" width="800" height="500" loading="lazy" decoding="async" alt="Site engineer in a white hard hat and high-visibility vest"/></figure>
               <div className="service-card__body">
                 <span className="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></span>
                 <h3>Inventory &amp; Stores</h3>

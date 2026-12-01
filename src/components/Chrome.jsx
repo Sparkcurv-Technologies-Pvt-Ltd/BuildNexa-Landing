@@ -3,14 +3,6 @@ export default function Chrome() {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       
-      {/* Preloader */}
-      <div className="loader" aria-hidden="true">
-      <div className="loader__inner">
-        <img className="loader__mark" src="/assets/buildnexa-icon-96.png" width="56" height="56" alt=""/>
-        <div className="loader__count"><span data-loader-count>00</span>%</div>
-      </div>
-      </div>
-      
       <div className="ambient" aria-hidden="true">
       <div className="ambient__orb ambient__orb--1"></div>
       <div className="ambient__orb ambient__orb--2"></div>

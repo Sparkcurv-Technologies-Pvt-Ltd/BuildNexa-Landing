@@ -1,6 +1,6 @@
 # BuildNexa — Marketing Website
 
-Single-page marketing site for the BuildNexa construction ERP, built with Vite + React (JavaScript). There's no backend and no database, and it doesn't link to the ERP app (app.buildnexa.io).
+Marketing site (home page, six feature pages and a privacy policy, each prerendered) for the BuildNexa construction ERP, built with Vite + React (JavaScript). Its only backend is a small contact-form API, there's no database, and it doesn't link to the ERP app (app.buildnexa.io).
 
 ```
 index.html            <head> (SEO meta, JSON-LD for Organization, WebSite and SoftwareApplication, fonts) + #root
@@ -9,14 +9,14 @@ src/entry-server.jsx  renders <App /> to HTML for scripts/prerender.js
 src/App.jsx           page layout; starts the interaction layer once after first render
 src/components/       one component per section: Header, Hero, About, Modules, Solutions,
                       Roles, Compliance, Why, Process, Compare, Projects, Faq, Cta, Contact,
-                      Footer, plus Chrome (skip link, loader, SVG sprite) and Overlays
+                      Footer, plus Chrome (skip link, SVG sprite) and Overlays
                       (project dialog, toasts, command menu)
 src/effects/          interaction layer that works on the rendered DOM:
                       main.js   reveals, header, scroll effects, hero video reel, project dialog, contact form
                       kit.js    toasts, command menu (Ctrl/⌘ K), accordion, tabs, compare toggle, calculator
                       depth.js  hero parallax, section numerals, scale-in panels, console tilt-up
                       smooth.js eased nav-link jumps and sliding nav pill (wheel/touch scrolling stays native)
-src/styles/           styles.css (base), glass.css, kit.css, depth.css, theme.css (design system), device-ad.css (CTA laptop and phone preview, loaded last)
+src/styles/           styles.css (base), glass.css, kit.css, depth.css, theme.css (design system), device-preview.css (CTA devices and engineer)
 public/assets/        brand icons, photos (img/), hero clips (video/)
 public/robots.txt, public/sitemap.xml (update <lastmod> when the page content changes)
 scripts/prerender.js  after the build, writes the rendered page into dist/index.html
@@ -31,7 +31,34 @@ yarn preview       # serves dist/ at http://localhost:4173
 ```
 
 ## Deploy
-Any static host works (Netlify, Vercel, Cloudflare Pages, S3 or nginx). The build command is `yarn build` and the output folder is `dist`.
+The site is the static `dist/` folder plus one small Node process for the contact form. On the buildnexa.io server (Ubuntu, nginx), from the checkout (assumed `/var/www/buildnexa-landing`):
+
+```
+git pull
+yarn install --frozen-lockfile
+yarn build                      # writes dist/, including 404.html and one folder per page
+```
+
+First time only (needs Node 22.9+):
+```
+cp .env.example .env            # fill in SMTP_*; never commit it
+sudo cp deploy/buildnexa-contact.service /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now buildnexa-contact
+sudo cp deploy/nginx.conf /etc/nginx/sites-available/buildnexa.io    # back up the existing file first
+sudo ln -sf /etc/nginx/sites-available/buildnexa.io /etc/nginx/sites-enabled/buildnexa.io
+sudo nginx -t && sudo systemctl reload nginx
+```
+Remove any other enabled nginx file that also claims `buildnexa.io`. Check `root`, the certificate paths and the service's paths against the server before running these. After a later change to `server/contact.js`, run `sudo systemctl restart buildnexa-contact`.
+
+Check afterwards:
+```
+curl -sI https://www.buildnexa.io/            # 301 to https://buildnexa.io/
+curl -sI --http2 https://buildnexa.io/        # HTTP/2 200, Strict-Transport-Security
+curl -sI https://buildnexa.io/procurement     # 200, no redirect
+curl -sI https://buildnexa.io/no-such-page    # 404
+curl -s -X POST https://buildnexa.io/api/contact -H 'Content-Type: application/json' -d '{}'   # {"error":"Invalid fields",...}
+```
+Then send one real message through the form and confirm it arrives.
 
 ## Design system (`src/styles/theme.css`)
 The site uses only the four logo colours.
@@ -61,7 +88,10 @@ Radius is 18px for cards and pill-shaped for buttons. Blur is 16px, applied only
 - **Projects section:** describes who BuildNexa is for. It contains no client names or results. Add real, client-approved case studies to `src/components/Projects.jsx` and the `projects` array in `src/effects/main.js` when you have them.
 - **Commitments:** check the wording in "Why choose us" and the FAQ answers.
 - **Social image:** `/assets/og-image.png` (1200×630) is the logo with the tagline. Check it with a link preview before launch.
-- **Legal pages:** there are no Privacy or Terms pages, so the footer doesn't link to any. Add them before collecting leads at scale.
+- **Legal pages:** the privacy policy (`src/pages/PrivacyPolicy.jsx`) is written from what the code does and has not had a legal review. There is no Terms page and no cookie consent banner.
+
+## Google tag
+`index.html` loads the Google Tag Manager container `GTM-5MDSP29H` first in `<head>`, on every page. Marketing manages the tags inside it from Tag Manager (today: one Google Ads tag, no Google Analytics). Update the privacy policy when a new kind of tag is added. A local build sends real hits to the ad account.
 
 ## Search and AI answers
 - **Prerendering:** `yarn build` writes the full page into `dist/index.html`. AI crawlers such as GPTBot, ClaudeBot and PerplexityBot don't run JavaScript, so without this they see an empty page. Check with `curl -s https://buildnexa.io/ | grep "What is BuildNexa"`.
@@ -71,7 +101,7 @@ Radius is 18px for cards and pill-shaped for buttons. Blur is 16px, applied only
 
 ## Contact form
 - **Sending:** the form POSTs JSON to `/api/contact` (`data-endpoint` in `src/components/Contact.jsx`). The API in `server/contact.js` validates the fields, then emails them to `hello@buildnexa.io` over SMTP, with the visitor's address as Reply-To.
-- **Setup:** copy `.env.example` to `.env` and fill in the `SMTP_*` values. `SMTP_FROM` must be an address your SMTP account may send from.
+- **Setup:** copy `.env.example` to `.env` and fill in the `SMTP_*` values. `SMTP_FROM` must be an address your SMTP account may send from. The domain's mail is on Hostinger: `SMTP_HOST=smtp.hostinger.com`, `SMTP_PORT=587`, `SMTP_USER` the mailbox address, `SMTP_PASSWORD` its password in quotes.
 - **Run locally:** `yarn dev` (site on :5173) and `yarn server` (API on :8787) in two terminals. Vite proxies `/api` to the API.
 - **Production:** serve the API on the same origin as the site under `/api/contact` (for example a reverse proxy to `localhost:8787`). `SMTP_*` stay on the server, never in the built site.
 - **Checks:** the API rejects invalid fields (400), rate-limits each IP to 5 messages per 10 minutes (429), and caps request size at 16 KB. The rate limit is in memory, so it resets on restart.
@@ -95,9 +125,11 @@ Six clips play in order (`public/assets/video/`, 540p–720p, about 24 MB total)
 | hero-6-solar.mp4 | Braeson Holland | pexels.com/video/8851160 |
 
 ## CTA device preview
-`src/components/DevicePreview.jsx` (used by `Cta.jsx`) + `src/styles/device-preview.css`. A flat browser window (chrome bar + address pill) around a real BuildNexa screenshot, with a plain phone frame overlapping its bottom-right corner — no 3D laptop or hand illustration. Sizes are real `px`/`rem`, not container-width units, so text stays legible at every width; only the phone is scaled as a whole (`transform: scale()`), so its own markup stays crisp.
+`src/components/DevicePreview.jsx` (used by `Cta.jsx`) + `src/styles/device-preview.css`. A laptop, a tablet and a phone with a site engineer standing beside them, all placed in percentages of one box so every device shows at every width.
 
-The window image is `public/assets/img/buildnexa-previewsite.png` (desktop) and `buildnexa-previewsite-mobile.png` (swapped in below 640px via `<picture>`, since shrinking the desktop screenshot that far makes its text unreadable) — both are real screenshots of the app's Companies screen with the company names, GSTINs and org name edited to placeholder data; see the comments in `DevicePreview.jsx`. Replacing either screenshot: redact the same fields before saving over the file, and keep each `<img>`'s `width`/`height` attributes and the matching `aspect-ratio` in `device-preview.css` in sync with the new file's actual pixel size.
+The laptop and tablet use `public/assets/img/buildnexa-previewsite.webp` (the tablet shows a crop of it), the phone `buildnexa-previewsite-mobile.webp`: both are real screenshots of the app's Companies screen with the company names, GSTINs and org name edited to placeholder data. Redact the same fields before replacing them.
+
+`engineer.webp` / `engineer-420.webp` is a stock photo. To use your own engineer, replace both files with a cut-out (transparent background, waist up, facing the camera) and get that person's written consent.
 
 ## Photography
 All photos are from Unsplash under the [Unsplash License](https://unsplash.com/license): free for commercial use, attribution appreciated but not required. They're served locally as WebP.
@@ -115,10 +147,11 @@ All photos are from Unsplash under the [Unsplash License](https://unsplash.com/l
 | work-steel.webp | Zoshua Colah | unsplash.com/photos/oLSGrgTrfSs |
 | work-framing.webp | Josh Olalde | unsplash.com/photos/X1P1_EDNnok |
 | work-solar.webp | Chirayu Trivedi | unsplash.com/photos/twOIx6I35tk |
+| engineer.webp (background removed) | Mina Rad | unsplash.com/photos/K9T9hdf4PmI |
 
 ## Accessibility & performance
 - **Keyboard:** skip link, visible focus rings, a mobile menu that closes with Esc and returns focus, tabs that support arrow keys and Home/End, a native `<details>` accordion, and a native `<dialog>` for project details.
 - **Images:** every image has alt text, below-the-fold images lazy-load, and explicit `width`/`height` attributes prevent layout shift.
-- **Reduced motion:** `prefers-reduced-motion` turns off the loader, parallax, eased nav-link jumps, entrance animations and the hero video.
+- **Reduced motion:** `prefers-reduced-motion` turns off parallax, eased nav-link jumps, entrance animations and the hero video.
 - **Responsive:** tested with no horizontal overflow at 320, 390, 768 and 1440px.
 - **Known:** axe-core flags the semi-transparent header's nav links when the header floats over light sections, and the selected role tab (a false alarm: its white label sits on the crimson pill, not the tab bar).

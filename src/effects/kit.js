@@ -76,9 +76,7 @@ function block1() {
   if (!reduceMotion) {
     const labels = $$(".eyebrow, .section-index, .sol-step__k, .bento__k");
     labels.forEach((el) => { if (!el.hasAttribute("aria-label")) el.setAttribute("aria-label", el.textContent.trim()); });
-    // Wait for the loader to clear so the hero label is visible when it scrambles
-    const start = () => onceInView(labels, decrypt, { threshold: 0.2 });
-    document.body.classList.contains("is-loading") ? setTimeout(start, 1700) : start();
+    onceInView(labels, decrypt, { threshold: 0.2 });
   }
 
   /* ----------------------------------------------------------------------
@@ -161,7 +159,11 @@ function block1() {
     const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
     $$("[data-kbd-mod]").forEach((k) => (k.textContent = isMac ? "⌘" : "Ctrl"));
 
-    const go = (hash) => () => (window.bnScrollTo ? window.bnScrollTo(hash) : document.querySelector(hash)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }));
+    const go = (hash) => () => {
+      // Sub-pages don't carry the home page's sections: go to the home page for those.
+      if (hash !== "#top" && !document.querySelector(hash)) return (window.location.href = "/" + hash);
+      return window.bnScrollTo ? window.bnScrollTo(hash) : document.querySelector(hash)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    };
     const ITEMS = [
       { g: "Navigate", k: "01", label: "About BuildNexa", run: go("#about") },
       { g: "Navigate", k: "02", label: "Services", run: go("#services") },

@@ -1,6 +1,6 @@
 export default function PageHero({ index, eyebrow, title, lead }) {
   return (
-    <section className="section page-hero" aria-labelledby="page-hero-title">
+    <section id="top" className="section page-hero" aria-labelledby="page-hero-title">
       <div className="container">
         <div className="section-head">
           <a className="breadcrumb" href="/">← BuildNexa</a>

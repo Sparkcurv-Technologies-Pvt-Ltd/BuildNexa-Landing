@@ -75,7 +75,12 @@ export function createHandler({ transport, to, from, rateLimit = RATE_LIMIT }) {
     if (req.url !== "/api/contact") return send(res, 404, { error: "Not found" });
     if (req.method !== "POST") return send(res, 405, { error: "Method not allowed" });
 
-    const ip = req.socket.remoteAddress || "unknown";
+    // Behind the reverse proxy every request arrives from loopback, so use the address the proxy
+    // passes in X-Real-IP; otherwise all visitors would share one limit. The header is only
+    // trusted from loopback, so a direct caller can't fake it.
+    const peer = req.socket.remoteAddress || "unknown";
+    const fromProxy = ["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(peer);
+    const ip = (fromProxy && req.headers["x-real-ip"]) || peer;
     if (rateLimited(ip)) return send(res, 429, { error: "Too many messages. Please try again later." });
 
     let raw = "";
