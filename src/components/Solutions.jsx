@@ -1,9 +1,10 @@
-import { DecorCrane } from "./Decor.jsx";
+import { DecorCrane, DecorNetwork } from "./Decor.jsx";
 export default function Solutions() {
   return (
     <>
       {/* ============ SOLUTIONS ============ */}
       <section className="section solutions" id="solutions" aria-labelledby="solutions-title">
+        <DecorNetwork side="right" />
         <DecorCrane side="left" />
         <div className="container">
           <div className="section-head">

@@ -1,3 +1,4 @@
+import { DecorSkyline } from "./Decor.jsx";
 import { FAQS, faqSchema } from "../data/faqs.js";
 
 const schema = faqSchema(FAQS);
@@ -7,6 +8,7 @@ export default function Faq() {
     <>
       {/* ============ FAQ ============ */}
       <section className="section faq" id="faq" aria-labelledby="faq-title">
+        <DecorSkyline edge="bottom" tone="light" />
         <div className="container faq__grid">
           <div className="faq__aside">
             <span className="section-index">09</span>

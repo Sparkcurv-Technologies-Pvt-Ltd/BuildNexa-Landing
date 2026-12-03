@@ -113,11 +113,6 @@ export function DecorBeam({ edge = "top", tone = "dark" }) {
   return <div className={wrap("beam", `decor--strip decor--${edge} decor--${tone}`)} aria-hidden="true" />;
 }
 
-/* A measuring-tape ruler along an edge; the ticks slowly slide past. */
-export function DecorTape({ edge = "bottom", tone = "dark" }) {
-  return <div className={wrap("tape", `decor--strip decor--${edge} decor--${tone}`)} aria-hidden="true" />;
-}
-
 /* Planned against actual progress: the S-curve a daily progress report is built around. */
 export function DecorChart({ side = "right", tone = "dark" }) {
   return (
@@ -161,32 +156,6 @@ export function DecorHoist({ side = "left", tone = "dark" }) {
   );
 }
 
-/* A dump truck driving along a road at the bottom edge of a section. */
-export function DecorRoad({ tone = "dark" }) {
-  const wheel = (cx) => (
-    <g className="decor__wheel" style={{ transformOrigin: `${cx}px 49px` }}>
-      <circle cx={cx} cy="49" r="9" />
-      <path d={`M${cx - 9} 49 H${cx + 9} M${cx} 40 V58`} />
-    </g>
-  );
-  return (
-    <div className={wrap("road", `decor--strip decor--bottom decor--${tone}`)} data-inview aria-hidden="true">
-      <div className="decor__truck">
-        <svg viewBox="0 0 132 62" focusable="false">
-          <g className="decor__bounce">
-            <path d="M8 42 V24 L22 12 H84 V42 Z" />
-            <path d="M88 42 V20 H110 L124 33 V42" />
-            <path d="M94 25 H108 L117 33 H94 Z" />
-            <rect x="4" y="42" width="124" height="4" className="decor__accent" />
-          </g>
-          {wheel(32)}
-          {wheel(100)}
-        </svg>
-      </div>
-    </div>
-  );
-}
-
 /* A brick wall that is laid course by course along an edge. */
 export function DecorBricks({ edge = "bottom", tone = "dark" }) {
   return (
@@ -198,6 +167,75 @@ export function DecorBricks({ edge = "bottom", tone = "dark" }) {
           </pattern>
         </defs>
         <rect className="decor__wall" width="100%" height="36" fill="url(#decor-bricks)" />
+      </svg>
+    </div>
+  );
+}
+
+/* A building that goes up as you scroll, one floor per stage of the Process section. */
+export function DecorBuild({ side = "right", tone = "dark" }) {
+  const FLOORS = 6, H = 44, GROUND = 352;
+  return (
+    <div className={wrap("build", `decor--${side} decor--${tone}`)} data-inview aria-hidden="true">
+      <svg viewBox="0 0 240 370" focusable="false">
+        <line x1="14" y1={GROUND} x2="226" y2={GROUND} />
+        {Array.from({ length: FLOORS }, (_, i) => {
+          const y = GROUND - H * (i + 1);
+          return (
+            <g key={i} className="decor__floor" style={{ "--i": i }}>
+              <rect x="64" y={y} width="108" height={H} />
+              {[0, 1, 2].map((k) => <rect key={k} x={76 + k * 30} y={y + 15} width="16" height="14" rx="1.5" className="decor__accent decor__window" />)}
+              <text x="26" y={y + 27}>{`0${i + 1}`}</text>
+              <path d={`M40 ${y + H / 2} H58`} />
+            </g>
+          );
+        })}
+        <g className="decor__floor decor__floor--top" style={{ "--i": FLOORS }}>
+          <path d={`M60 ${GROUND - H * FLOORS} H176`} />
+          <path d={`M118 ${GROUND - H * FLOORS} V${GROUND - H * FLOORS - 30}`} />
+          <path d={`M118 ${GROUND - H * FLOORS - 30} l22 8 l-22 8`} className="decor__flag" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+/* A skyline that rises out of the bottom edge, with a few windows lighting up. */
+const TOWERS = [[10, 36, 46], [54, 30, 74], [92, 44, 58], [144, 28, 90], [180, 50, 66], [238, 34, 50], [280, 42, 80], [330, 30, 60], [368, 50, 72], [426, 34, 46], [468, 40, 86], [516, 46, 56]];
+export function DecorSkyline({ edge = "bottom", tone = "dark" }) {
+  const one = (copy) => (
+    <svg key={copy} viewBox="0 0 570 100" focusable="false">
+      <line x1="0" y1="99" x2="570" y2="99" />
+      {TOWERS.map(([x, w, h], i) => (
+        <g key={x} className="decor__tower" style={{ "--i": i + copy * 3 }}>
+          <path d={`M${x} 99 V${99 - h} H${x + w} V99`} />
+          <path d={`M${x + 6} ${99 - h + 10} h${w - 12} M${x + 6} ${99 - h + 20} h${w - 12}`} />
+          {i % 3 === 0 && <rect x={x + w / 2 - 3} y={99 - h + 28} width="6" height="6" className="decor__accent decor__twinkle" style={{ "--t": (i + copy) * 0.7 }} />}
+        </g>
+      ))}
+    </svg>
+  );
+  return <div className={wrap("skyline", `decor--strip decor--${edge} decor--${tone}`)} data-inview aria-hidden="true">{[0, 1, 2, 3].map(one)}</div>;
+}
+
+/* Modules sending their postings to one ledger: pulses run along the links into the hub. */
+export function DecorNetwork({ side = "right", tone = "dark" }) {
+  const nodes = [["DPR", 40, 36], ["PO", 28, 108], ["GRN", 44, 182], ["RA", 118, 214]];
+  const hub = [190, 112];
+  return (
+    <div className={wrap("network", `decor--${side} decor--${tone}`)} data-inview aria-hidden="true">
+      <svg viewBox="0 0 260 250" focusable="false">
+        {nodes.map(([label, x, y], i) => (
+          <g key={label}>
+            <path className="decor__link" d={`M${x} ${y} L${hub[0]} ${hub[1]}`} />
+            <path className="decor__pulse" style={{ "--p": i }} d={`M${x} ${y} L${hub[0]} ${hub[1]}`} />
+            <circle cx={x} cy={y} r="13" />
+            <text x={x} y={y + 4} textAnchor="middle">{label}</text>
+          </g>
+        ))}
+        <circle className="decor__hubring" cx={hub[0]} cy={hub[1]} r="26" />
+        <circle cx={hub[0]} cy={hub[1]} r="22" />
+        <text x={hub[0]} y={hub[1] + 4} textAnchor="middle">LEDGER</text>
       </svg>
     </div>
   );
