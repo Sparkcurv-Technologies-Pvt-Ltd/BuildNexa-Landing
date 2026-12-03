@@ -6,10 +6,12 @@ import SolarEpc from "./pages/SolarEpc.jsx";
 import TallyIntegration from "./pages/TallyIntegration.jsx";
 import AiFeatures from "./pages/AiFeatures.jsx";
 import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
+import ThankYou from "./pages/ThankYou.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
 // Every route here needs an entry in src/seo.js (title/description) and in
-// public/sitemap.xml, and scripts/prerender.js writes one dist/<path>/index.html per entry.
+// public/sitemap.xml (except noindex pages such as /thank-you), and scripts/prerender.js writes
+// one dist/<path>/index.html per entry.
 export const ROUTES = {
   "/": Home,
   "/daily-progress-reporting": DailyProgressReporting,
@@ -19,6 +21,7 @@ export const ROUTES = {
   "/tally-integration": TallyIntegration,
   "/ai-construction-erp": AiFeatures,
   "/privacy-policy": PrivacyPolicy,
+  "/thank-you": ThankYou,
 };
 
 export function pageFor(path) {

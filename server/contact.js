@@ -13,6 +13,7 @@ const CONTACT_PREFS = ["Email", "Phone", "WhatsApp"];
 const MAX_BODY_BYTES = 16 * 1024;
 const RATE_LIMIT = { max: 5, windowMs: 10 * 60 * 1000 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_RE = /^\+?[\d\s()-]{8,18}$/; // same rule as the form in src/effects/main.js
 
 // Strip line breaks so user input can't inject mail headers.
 const oneLine = (v) => String(v ?? "").replace(/[\r\n]+/g, " ").trim();
@@ -29,7 +30,7 @@ function validate(d) {
   if (message.length < 10 || message.length > 5000) errors.push("message");
   if (!d.consent) errors.push("consent");
   if (d.contact_pref && !CONTACT_PREFS.includes(d.contact_pref)) errors.push("contact_pref");
-  if (oneLine(d.phone).length > 30) errors.push("phone");
+  if (!PHONE_RE.test(oneLine(d.phone))) errors.push("phone");
   if (oneLine(d.company).length > 120) errors.push("company");
   return errors;
 }
@@ -39,7 +40,7 @@ function buildMail(d, to, from) {
   const lines = [
     `Name: ${name}`,
     `Email: ${oneLine(d.email)}`,
-    `Phone: ${oneLine(d.phone) || "-"}`,
+    `Phone: ${oneLine(d.phone)}`,
     `Company: ${oneLine(d.company) || "-"}`,
     `Interested in: ${oneLine(d.service)}`,
     `Preferred contact: ${d.contact_pref || "-"}`,

@@ -1,8 +1,10 @@
+import { DecorBlueprint } from "./Decor.jsx";
 export default function Roles() {
   return (
     <>
       {/* ============ ROLES ============ */}
       <section className="section roles" id="roles" aria-labelledby="roles-title">
+        <DecorBlueprint side="right" tone="light" />
         <div className="container">
           <div className="section-head section-head--split">
             <div>

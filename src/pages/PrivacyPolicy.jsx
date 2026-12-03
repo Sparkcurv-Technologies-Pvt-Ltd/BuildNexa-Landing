@@ -26,7 +26,7 @@ export default function PrivacyPolicy() {
           <p>This policy covers this website only. It does not cover the information that customers keep inside the BuildNexa software.</p>
 
           <h2>Information you send us</h2>
-          <p><strong>Contact form.</strong> Your name, work email, phone number (optional), company name, what you are interested in, how you prefer to be contacted, and your message. The form sends these to our mailbox, {MAIL}. We use them to reply to your enquiry and arrange a demonstration, and you agree to being contacted when you tick the box on the form.</p>
+          <p><strong>Contact form.</strong> Your name, work email, phone number, company name (optional), what you are interested in, how you prefer to be contacted, and your message. The form sends these to our mailbox, {MAIL}. We use them to reply to your enquiry and arrange a demonstration, and you agree to being contacted when you tick the box on the form.</p>
           <p><strong>Email and updates.</strong> If you email us, we receive your email address and what you write. The “Stay in the loop” box opens your own email app with a message to us; nothing reaches us until you send it.</p>
 
           <h2>Information collected automatically</h2>
@@ -37,7 +37,7 @@ export default function PrivacyPolicy() {
 
           <h2>Cookies and advertising</h2>
           <p>We use Google Tag Manager to load Google’s advertising tag (Google Ads). We use it to measure our advertising and we may use it to show BuildNexa advertisements to people who have visited this website, known as remarketing.</p>
-          <p>Third-party vendors, including Google, use cookies and similar technology to show those advertisements on other websites based on your past visits here. The tag may record the pages you visit and actions such as scrolling, following links to other websites, downloading files, watching videos and submitting forms.</p>
+          <p>Third-party vendors, including Google, use cookies and similar technology to show those advertisements on other websites based on your past visits here. The tag may record the pages you visit and actions such as scrolling, following links to other websites, downloading files, watching videos and submitting forms. After you send the contact form we show a thank-you page, and Google Ads is told that it was shown, so that we can count how many enquiries come from our advertising. If Google's enhanced conversions are switched on for our account, the tag may also read the email address and phone number you type into the contact form, scramble them (a one-way hash) and send them to Google, which uses them to match your visit with a Google account when measuring our advertising.</p>
           <p>You can control this:</p>
           <ul>
             <li>Change or turn off personalised advertising in {out("https://myadcenter.google.com/", "Google My Ad Center")}.</li>

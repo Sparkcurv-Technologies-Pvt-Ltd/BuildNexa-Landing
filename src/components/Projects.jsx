@@ -1,9 +1,11 @@
+import { DecorBeam } from "./Decor.jsx";
 export default function Projects() {
   return (
     <>
       {/* ============ WORK ============ */}
       {/* Describes who BuildNexa is for. Add real, client-approved case studies here when available. */}
       <section className="section work" id="work" aria-labelledby="work-title">
+        <DecorBeam edge="top" tone="light" />
         <div className="container">
           <div className="section-head section-head--split">
             <div>

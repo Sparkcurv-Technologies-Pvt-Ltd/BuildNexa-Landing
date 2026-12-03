@@ -45,7 +45,13 @@ for (const page of PAGES) {
   const body = render(page.path);
   let html = withHead(template, { title: page.title, description: page.description, url: `https://buildnexa.io${page.path}` })
     .replace(marker, `<div id="root">${body}</div>`);
-  if (page.path !== "/") html = html.replace(posterPreload, "").replace("</head>", `${breadcrumbs(page)}\n</head>`);
+  if (page.path !== "/") html = html.replace(posterPreload, "");
+  if (page.noindex) {
+    // Not a page to find in search: no canonical, no breadcrumbs.
+    html = html.replace(/<meta name="robots"[^>]*>/, `<meta name="robots" content="noindex" />`).replace(/\s*<link rel="canonical"[^>]*>/, "");
+  } else if (page.path !== "/") {
+    html = html.replace("</head>", `${breadcrumbs(page)}\n</head>`);
+  }
   const outUrl = page.path === "/" ? templateUrl : new URL(`../dist${page.path}/index.html`, import.meta.url);
   await mkdir(dirname(fileURLToPath(outUrl)), { recursive: true });
   await writeFile(outUrl, html);

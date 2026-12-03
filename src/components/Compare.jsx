@@ -1,8 +1,10 @@
+import { DecorCrane } from "./Decor.jsx";
 export default function Compare() {
   return (
     <>
       {/* ============ COMPARE ============ */}
       <section className="section compare" id="compare" aria-labelledby="compare-title" data-compare>
+        <DecorCrane side="right" />
         <div className="container">
           <div className="section-head section-head--split">
             <div>

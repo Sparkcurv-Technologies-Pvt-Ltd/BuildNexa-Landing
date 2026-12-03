@@ -1,6 +1,6 @@
 # BuildNexa — Marketing Website
 
-Marketing site (home page, six feature pages and a privacy policy, each prerendered) for the BuildNexa construction ERP, built with Vite + React (JavaScript). Its only backend is a small contact-form API, there's no database, and it doesn't link to the ERP app (app.buildnexa.io).
+Marketing site (home page, six feature pages, a privacy policy and a thank-you page, each prerendered) for the BuildNexa construction ERP, built with Vite + React (JavaScript). Its only backend is a small contact-form API, there's no database, and it doesn't link to the ERP app (app.buildnexa.io).
 
 ```
 index.html            <head> (SEO meta, JSON-LD for Organization, WebSite and SoftwareApplication, fonts) + #root
@@ -16,9 +16,9 @@ src/effects/          interaction layer that works on the rendered DOM:
                       kit.js    toasts, command menu (Ctrl/⌘ K), accordion, tabs, compare toggle, calculator
                       depth.js  hero parallax, section numerals, scale-in panels, console tilt-up
                       smooth.js eased nav-link jumps and sliding nav pill (wheel/touch scrolling stays native)
-src/styles/           styles.css (base), glass.css, kit.css, depth.css, theme.css (design system), device-preview.css (CTA devices and engineer)
+src/styles/           styles.css (base), glass.css, kit.css, depth.css, theme.css (design system), device-preview.css (CTA laptop, tablet and phone)
 public/assets/        brand icons, photos (img/), hero clips (video/)
-public/robots.txt, public/sitemap.xml (update <lastmod> when the page content changes)
+public/robots.txt, public/sitemap.xml (update <lastmod> when the page content changes; /thank-you is noindex and not listed)
 scripts/prerender.js  after the build, writes the rendered page into dist/index.html
 ```
 
@@ -49,6 +49,16 @@ sudo ln -sf /etc/nginx/sites-available/buildnexa.io /etc/nginx/sites-enabled/bui
 sudo nginx -t && sudo systemctl reload nginx
 ```
 Remove any other enabled nginx file that also claims `buildnexa.io`. Check `root`, the certificate paths and the service's paths against the server before running these. After a later change to `server/contact.js`, run `sudo systemctl restart buildnexa-contact`.
+
+**Contact form only** (keeping the server's existing nginx file): set up `.env` and the service as above, skip the two nginx file commands, and add this inside the HTTPS `server { }` block of the existing site file, then run `sudo nginx -t && sudo systemctl reload nginx`:
+```nginx
+location = /api/contact {
+    client_max_body_size 16k;
+    proxy_pass http://127.0.0.1:8787;      # the PORT in .env
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+}
+```
 
 Check afterwards:
 ```
@@ -99,9 +109,13 @@ Radius is 18px for cards and pill-shaped for buttons. Blur is 16px, applied only
 - **Entity facts:** the JSON-LD in `index.html` names the company, product, contact and maker. Keep them identical on LinkedIn, directories and review sites.
 - **Hosting:** if the site goes behind Cloudflare, check that its AI-bot blocking is off, or the crawlers above get a 403 even though robots.txt allows them.
 
+## Thank-you page and conversion
+After the contact form is sent, the visitor is taken to `/thank-you` (`src/pages/ThankYou.jsx`). That page fires Marketing's Google Ads conversion (`AW-18588245083/FQ80CI267MMdENu4yJ9F`, value 1 INR) once. The form sets a `bn_lead_sent` flag in `sessionStorage` and the page clears it, so reloading, bookmarking or opening `/thank-you` directly is not counted. The page is `noindex` and not in the sitemap. If the visitor's browser blocks storage, the page still opens but no conversion is sent.
+
 ## Contact form
 - **Sending:** the form POSTs JSON to `/api/contact` (`data-endpoint` in `src/components/Contact.jsx`). The API in `server/contact.js` validates the fields, then emails them to `hello@buildnexa.io` over SMTP, with the visitor's address as Reply-To.
-- **Setup:** copy `.env.example` to `.env` and fill in the `SMTP_*` values. `SMTP_FROM` must be an address your SMTP account may send from. The domain's mail is on Hostinger: `SMTP_HOST=smtp.hostinger.com`, `SMTP_PORT=587`, `SMTP_USER` the mailbox address, `SMTP_PASSWORD` its password in quotes.
+- **Phone:** required, 8 to 18 digits (spaces, brackets, dashes and a leading + allowed). Checked in the form and again in `server/contact.js`.
+- **Setup:** copy `.env.example` to `.env` and fill in the `SMTP_*` values. `SMTP_FROM` must be an address your SMTP account may send from. The domain's mail is on Hostinger: `SMTP_HOST=smtp.hostinger.com`, `SMTP_PORT=465` (587 did not get through from the development network), `SMTP_USER` the mailbox address, `SMTP_PASSWORD` its password in quotes.
 - **Run locally:** `yarn dev` (site on :5173) and `yarn server` (API on :8787) in two terminals. Vite proxies `/api` to the API.
 - **Production:** serve the API on the same origin as the site under `/api/contact` (for example a reverse proxy to `localhost:8787`). `SMTP_*` stay on the server, never in the built site.
 - **Checks:** the API rejects invalid fields (400), rate-limits each IP to 5 messages per 10 minutes (429), and caps request size at 16 KB. The rate limit is in memory, so it resets on restart.
@@ -125,11 +139,10 @@ Six clips play in order (`public/assets/video/`, 540p–720p, about 24 MB total)
 | hero-6-solar.mp4 | Braeson Holland | pexels.com/video/8851160 |
 
 ## CTA device preview
-`src/components/DevicePreview.jsx` (used by `Cta.jsx`) + `src/styles/device-preview.css`. A laptop, a tablet and a phone with a site engineer standing beside them, all placed in percentages of one box so every device shows at every width.
+`src/components/DevicePreview.jsx` (used by `Cta.jsx`) + `src/styles/device-preview.css`. A laptop, a tablet and a phone, all placed in percentages of one box so every device shows at every width.
 
 The laptop and tablet use `public/assets/img/buildnexa-previewsite.webp` (the tablet shows a crop of it), the phone `buildnexa-previewsite-mobile.webp`: both are real screenshots of the app's Companies screen with the company names, GSTINs and org name edited to placeholder data. Redact the same fields before replacing them.
 
-`engineer.webp` / `engineer-420.webp` is a stock photo. To use your own engineer, replace both files with a cut-out (transparent background, waist up, facing the camera) and get that person's written consent.
 
 ## Photography
 All photos are from Unsplash under the [Unsplash License](https://unsplash.com/license): free for commercial use, attribution appreciated but not required. They're served locally as WebP.
@@ -147,7 +160,6 @@ All photos are from Unsplash under the [Unsplash License](https://unsplash.com/l
 | work-steel.webp | Zoshua Colah | unsplash.com/photos/oLSGrgTrfSs |
 | work-framing.webp | Josh Olalde | unsplash.com/photos/X1P1_EDNnok |
 | work-solar.webp | Chirayu Trivedi | unsplash.com/photos/twOIx6I35tk |
-| engineer.webp (background removed) | Mina Rad | unsplash.com/photos/K9T9hdf4PmI |
 
 ## Accessibility & performance
 - **Keyboard:** skip link, visible focus rings, a mobile menu that closes with Esc and returns focus, tabs that support arrow keys and Home/End, a native `<details>` accordion, and a native `<dialog>` for project details.

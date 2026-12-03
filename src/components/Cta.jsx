@@ -1,3 +1,4 @@
+import { DecorBeam } from "./Decor.jsx";
 import DevicePreview from "./DevicePreview.jsx";
 
 export default function Cta() {
@@ -5,14 +6,15 @@ export default function Cta() {
     <>
       {/* ============ CTA ============ */}
       <section className="cta" aria-labelledby="cta-title">
+        <DecorBeam edge="top" />
         <div className="lamp" aria-hidden="true" data-inview><div className="lamp__glow"></div><div className="lamp__cone"></div><div className="lamp__line"></div></div>
         <div className="cta__rings" aria-hidden="true" data-parallax="0.1"><i></i><i></i><i></i><i></i></div>
         <div className="cta__marquee" aria-hidden="true">
           <div className="cta__marquee-track"><span>Let's build — Let's build — Let's build — Let's build — </span><span>Let's build — Let's build — Let's build — Let's build — </span></div>
         </div>
         <div className="container cta__content">
-          {/* Kept for accessibility (section is aria-labelledby this id) — the device preview below stands in for it visually. */}
-          <h2 id="cta-title" className="sr-only">Have something ambitious in mind? Let's engineer it together.</h2>
+          <h2 id="cta-title" className="cta__title" data-split>Have something ambitious in mind? <em>Let's engineer it together.</em> <span className="emoji" aria-hidden="true">🤝</span></h2>
+          <p className="cta__lead" data-reveal>See BuildNexa on your own projects: a walkthrough built around how your teams work today.</p>
 
           <DevicePreview />
 

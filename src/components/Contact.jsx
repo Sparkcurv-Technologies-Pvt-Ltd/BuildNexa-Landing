@@ -53,8 +53,8 @@ export default function Contact() {
             </div>
             <div className="form__row">
               <div className="field">
-                <input id="f-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder=" "/>
-                <label htmlFor="f-phone">Phone (optional)</label>
+                <input id="f-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder=" " required/>
+                <label htmlFor="f-phone">Phone</label>
                 <span className="field__err" id="f-phone-err" aria-live="polite"></span>
               </div>
               <div className="field">

@@ -46,7 +46,10 @@ function block1() {
         }
       });
     };
-    el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
+    // The label leaves out decorative bits (aria-hidden, such as an emoji) so screen readers don't read them.
+    const labelSource = el.cloneNode(true);
+    labelSource.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+    el.setAttribute("aria-label", labelSource.textContent.replace(/\s+/g, " ").trim());
     walk(el);
     $$(".split-word", el).forEach((w) => w.setAttribute("aria-hidden", "true"));
   }
@@ -504,7 +507,7 @@ function block1() {
     const rules = {
       name: (v) => (v.trim().length >= 2 ? "" : "Please enter your name."),
       email: (v) => (emailRe.test(v.trim()) ? "" : "Please enter a valid email address."),
-      phone: (v) => (!v.trim() || /^\+?[\d\s()-]{8,18}$/.test(v.trim()) ? "" : "Please enter a valid phone number, or leave it blank."),
+      phone: (v) => (/^\+?[\d\s()-]{8,18}$/.test(v.trim()) ? "" : "Please enter a valid phone number."),
       service: (v) => (v ? "" : "Please choose what you're interested in."),
       message: (v) => (v.trim().length >= 10 ? "" : "Tell us a little more (at least 10 characters)."),
       consent: (_, el) => (el.checked ? "" : "Please confirm we may contact you."),
@@ -560,8 +563,11 @@ function block1() {
           if (!res.ok) throw new Error("Request failed: " + res.status);
           status.classList.add("is-ok");
           status.textContent = "Thank you — your message has been sent. We'll be in touch soon.";
-          window.bnToast?.("Message sent", { description: "Thanks for reaching out — we'll get back to you soon." });
           form.reset();
+          // The thank-you page counts the enquiry (conversion tag). The flag makes sure only a visitor
+          // who has just sent the form is counted, not someone who reloads or bookmarks /thank-you.
+          try { sessionStorage.setItem("bn_lead_sent", "1"); } catch { /* storage blocked: the page still opens */ }
+          window.location.assign("/thank-you");
         } else {
           // No backend configured: hand off to the visitor's email client.
           const subject = `Project enquiry — ${data.service}`;

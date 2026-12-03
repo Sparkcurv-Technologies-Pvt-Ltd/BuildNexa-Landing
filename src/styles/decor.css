@@ -1,0 +1,87 @@
+/* ==========================================================================
+   Decorative ERP / construction motifs (src/components/Decor.jsx).
+   Each sits behind its section's content, half outside the section's edge, and scales in when it
+   scrolls into view (data-inview adds .is-in). Hidden on narrow screens; static for reduced motion.
+   ========================================================================== */
+
+.decor {
+  position: absolute; z-index: 0; pointer-events: none;
+  color: var(--decor-ink, rgba(212, 226, 233, .44));
+  --decor-accent: rgba(154, 1, 41, .55);
+  opacity: 0; transform: scale(.7);
+  transition: opacity .9s ease, transform 1.1s cubic-bezier(.2, .8, .2, 1);
+}
+.decor.is-in { opacity: 1; transform: none; }
+.decor--light { --decor-ink: rgba(47, 53, 64, .34); --decor-accent: rgba(154, 1, 41, .45); }
+.decor svg { display: block; width: 100%; height: auto; overflow: visible; }
+.decor :is(line, polyline, path, circle, rect):not(.decor__accent) { fill: none; stroke: currentColor; stroke-width: 1.7; }
+.decor .decor__accent { fill: var(--decor-accent); stroke: none; }
+.decor text { fill: currentColor; stroke: none; font: 600 13px var(--mono, ui-monospace, monospace); letter-spacing: .04em; }
+/* nothing moves until the motif is in view */
+.decor:not(.is-in) * { animation-play-state: paused !important; }
+
+/* ---- placement: half outside the section edge ---- */
+.decor--left  { left: 0; transform-origin: left center; }
+.decor--right { right: 0; transform-origin: right center; }
+.decor--gears { width: 300px; top: 46%; }
+.decor--gears.decor--right { margin-right: -150px; }
+.decor--gears.decor--left  { margin-left: -150px; }
+/* crane: the mast stands about 80px inside the edge, the long arm points off the page, the load hangs at the edge */
+.decor--crane { width: 260px; top: 5%; }
+.decor--crane.decor--left  { margin-left: -110px; }
+.decor--crane.decor--left svg { transform: scaleX(-1); }
+.decor--crane.decor--right { margin-right: -110px; }
+.decor--crane { -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+.decor--blueprint { width: 240px; bottom: 36px; }
+.decor--blueprint.decor--right { right: 28px; }
+.decor--blueprint.decor--left  { left: 28px; }
+.decor--flow { width: min(560px, 80%); left: 0; right: 0; margin-inline: auto; bottom: 44px; transform-origin: center bottom; }
+
+/* ---- motion ---- */
+.decor__spin { animation: decor-spin var(--spin, 50s) linear infinite; }
+.decor__spin--back { animation-direction: reverse; }
+@keyframes decor-spin { to { transform: rotate(360deg); } }
+
+.decor__hoist { animation: decor-swing 6s ease-in-out infinite alternate; }
+.decor__cable { animation: decor-cable 7s ease-in-out infinite alternate; }
+.decor__load  { animation: decor-load 7s ease-in-out infinite alternate; }
+@keyframes decor-swing { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
+@keyframes decor-cable { from { transform: scaleY(1); } to { transform: scaleY(.45); } }
+@keyframes decor-load  { from { transform: translateY(0); } to { transform: translateY(-52px); } }
+
+.decor__dash { stroke-dasharray: 5 6; animation: decor-march 1.4s linear infinite; }
+@keyframes decor-march { to { stroke-dashoffset: -22; } }
+.decor__node rect { fill: transparent; animation: decor-node 7s ease-out infinite; animation-delay: var(--nd, 0s); }
+@keyframes decor-node { 0% { fill: var(--decor-accent); } 14%, 100% { fill: transparent; } }
+.decor__dot { fill: var(--decor-accent); stroke: none; animation: decor-travel 7s linear infinite; }
+@keyframes decor-travel { from { transform: translateX(0); } to { transform: translateX(340px); } }
+
+.decor__draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.decor.is-in .decor__draw { animation: decor-draw 1.6s cubic-bezier(.3, .6, .2, 1) forwards; animation-delay: calc(var(--n, 0) * .35s + .3s); }
+@keyframes decor-draw { to { stroke-dashoffset: 0; } }
+.decor__survey { transform-box: fill-box; transform-origin: center; animation: decor-spin 40s linear infinite; }
+.decor__survey circle:first-child { stroke-dasharray: 4 4; }
+
+/* ---- the steel-beam border ---- */
+.decor--beam { left: 0; right: 0; height: 14px; width: auto; opacity: 1; transform: none; transition: none; z-index: 1;
+  background:
+    radial-gradient(circle at 7px 7px, currentColor 1.7px, transparent 2.2px) 0 0 / 28px 14px repeat-x,
+    linear-gradient(currentColor, currentColor) 0 0 / 100% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+}
+.decor--beam::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(254, 254, 254, .5), transparent) -60% 0 / 30% 100% no-repeat;
+  animation: decor-sheen 7s linear infinite; mix-blend-mode: overlay; }
+@keyframes decor-sheen { to { background-position: 160% 0; } }
+.decor--top { top: 0; }
+.decor--bottom { bottom: 0; }
+
+/* ---- small screens: keep the page calm, leave only the beam borders ---- */
+@media (max-width: 1000px) { .decor:not(.decor--beam) { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .decor { opacity: 1; transform: none; transition: none; }
+  .decor *, .decor--beam::after { animation: none !important; }
+  .decor__draw { stroke-dashoffset: 0; }
+  .decor__hoist, .decor__cable, .decor__load { transform: none; }
+}

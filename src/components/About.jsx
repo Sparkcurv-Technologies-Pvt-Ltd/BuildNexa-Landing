@@ -1,8 +1,10 @@
+import { DecorGears } from "./Decor.jsx";
 export default function About() {
   return (
     <>
       {/* ============ ABOUT ============ */}
       <section className="section about" id="about" aria-labelledby="about-title">
+        <DecorGears side="right" tone="light" />
         <div className="container">
           <div className="about__grid">
             <figure className="about__media" data-reveal>

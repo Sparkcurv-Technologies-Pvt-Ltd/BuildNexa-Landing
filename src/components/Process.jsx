@@ -1,3 +1,4 @@
+import { DecorGears } from "./Decor.jsx";
 const STAGES = [
   { n: "01", title: "Organisation setup", body: "Companies, chart of accounts, tax codes, numbering and approval workflows.", doc: "PO/FY2627/####", tag: "Masters" },
   { n: "02", title: "Client & project", body: "Client with GSTIN and retention defaults, then the project and its contract value.", doc: "SPV-001 · 120 MWp", tag: "Clients · Projects" },
@@ -12,6 +13,7 @@ export default function Process() {
     <>
       {/* ============ PROCESS (connected document chain) ============ */}
       <section className="section" id="process" aria-labelledby="process-title">
+        <DecorGears side="left" />
         <div className="container">
           <div className="section-head">
             <span className="section-index">06</span>

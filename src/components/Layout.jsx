@@ -6,9 +6,10 @@ import { ROUTES } from "../routes.js";
 
 export default function Layout({ path, children }) {
   // Section anchors (#about, #services…) exist on the home page only, so every other page links
-  // to /#about. Every real page has its own #contact section, except the privacy policy and the 404.
+  // to /#about. Every real page has its own #contact section, except the privacy policy, the
+  // thank-you page and the 404.
   const home = path === "/" ? "" : "/";
-  const contact = ROUTES[path] && path !== "/privacy-policy" ? "#contact" : "/#contact";
+  const contact = ROUTES[path] && !["/privacy-policy", "/thank-you"].includes(path) ? "#contact" : "/#contact";
   return (
     <>
       <Chrome />

@@ -50,6 +50,14 @@ export const PAGES = [
     title: "Privacy Policy | BuildNexa",
     description: "What buildnexa.io collects through its contact form, Google advertising tag and embedded services, why, and how to have it deleted.",
   },
+  {
+    // Opens after the contact form is sent. noindex: kept out of search results and the sitemap.
+    path: "/thank-you",
+    name: "Thank you",
+    title: "Thank you | BuildNexa",
+    description: "Your message has been sent to the BuildNexa team.",
+    noindex: true,
+  },
 ];
 
 export function pageByPath(path) {

@@ -1,8 +1,10 @@
+import { DecorFlow } from "./Decor.jsx";
 export default function Modules() {
   return (
     <>
       {/* ============ SERVICES ============ */}
       <section className="section services" id="services" aria-labelledby="services-title">
+        <DecorFlow />
         <div className="container">
           <div className="section-head section-head--center">
             <span className="section-index">02</span>
