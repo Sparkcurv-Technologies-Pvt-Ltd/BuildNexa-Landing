@@ -1,7 +1,9 @@
+import { posts } from "./blog/posts.js";
+
 // Single source of truth for per-route <title>/description, used by scripts/prerender.js
 // (writes them into each route's dist/<path>/index.html) and by src/hooks/usePageSeo.js
 // (keeps them correct if a visitor navigates client-side, e.g. via the back/forward cache).
-export const PAGES = [
+const STATIC_PAGES = [
   {
     path: "/",
     name: "BuildNexa",
@@ -59,6 +61,27 @@ export const PAGES = [
     noindex: true,
   },
 ];
+
+// The blog (src/blog, content/blog) appears only once at least one post is published.
+const BLOG_PAGES = posts.length
+  ? [
+      {
+        path: "/blog",
+        name: "Blog",
+        title: "BuildNexa Blog — Construction ERP, Progress Reporting, Procurement and Billing",
+        description: "Guides from BuildNexa on construction and solar EPC software: daily progress reporting, procurement, RA billing, Tally and project finance.",
+      },
+      ...posts.map((post) => ({
+        path: post.path,
+        name: post.title,
+        title: post.seoTitle || `${post.title} | BuildNexa`,
+        description: post.description,
+        post,
+      })),
+    ]
+  : [];
+
+export const PAGES = [...STATIC_PAGES, ...BLOG_PAGES];
 
 export function pageByPath(path) {
   return PAGES.find((p) => p.path === path) ?? PAGES[0];

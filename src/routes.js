@@ -7,7 +7,10 @@ import TallyIntegration from "./pages/TallyIntegration.jsx";
 import AiFeatures from "./pages/AiFeatures.jsx";
 import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
 import ThankYou from "./pages/ThankYou.jsx";
+import Blog from "./pages/Blog.jsx";
+import BlogPost from "./pages/BlogPost.jsx";
 import NotFound from "./pages/NotFound.jsx";
+import { posts, postByPath } from "./blog/posts.js";
 
 // Every route here needs an entry in src/seo.js (title/description) and in
 // public/sitemap.xml (except noindex pages such as /thank-you), and scripts/prerender.js writes
@@ -24,6 +27,11 @@ export const ROUTES = {
   "/thank-you": ThankYou,
 };
 
+// /blog and /blog/<slug> are not listed above: they exist only when content/blog has a published post
+// (src/blog/posts.js), and scripts/prerender.js writes them from the same list.
 export function pageFor(path) {
-  return ROUTES[path] ?? NotFound;
+  if (ROUTES[path]) return ROUTES[path];
+  if (posts.length && path === "/blog") return Blog;
+  if (postByPath(path)) return BlogPost;
+  return NotFound;
 }

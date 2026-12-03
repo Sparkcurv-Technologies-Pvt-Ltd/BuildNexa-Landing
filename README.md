@@ -123,6 +123,33 @@ Radius is 18px for cards and pill-shaped for buttons. Blur is 16px, applied only
 - **Entity facts:** the JSON-LD in `index.html` names the company, product, contact and maker. Keep them identical on LinkedIn, directories and review sites.
 - **Hosting:** if the site goes behind Cloudflare, check that its AI-bot blocking is off, or the crawlers above get a 403 even though robots.txt allows them.
 
+## Blog
+
+Posts are Markdown files in `content/blog/`, one file per post. Nothing about the blog is public until at least one post is published: with none, there is no `/blog` page, no sitemap entry and no footer link. Posts that are drafts (`draft: true`) show in `yarn dev` so you can preview them, and are left out of every build.
+
+**To publish a post**
+1. Copy `content/blog/example-how-to-write-a-post.md` (it demonstrates every supported format) to a new file. **The file name is the web address**: `ra-billing-guide.md` becomes `buildnexa.io/blog/ra-billing-guide`. Use lowercase letters, numbers and hyphens, and do not rename it later (that changes the address).
+2. Fill in the lines between the `---` marks at the top, write the post below them, and set `draft: false`.
+3. `yarn build`, then deploy as usual (pull, `yarn install`, `yarn build` on the server). The build fails with a plain message if a required line is missing or a date is wrong.
+
+| Line at the top | |
+|---|---|
+| `title` | required; becomes the page's one H1 and the page title (`<title>` is "title \| BuildNexa") |
+| `description` | required; the search-result snippet and social preview. Aim for 120 to 160 characters |
+| `date` | required, `2026-12-31` form |
+| `updated` | optional, same form; shown on the post and sent to search engines as the modified date |
+| `author` | optional; leave out or write `BuildNexa Team` for the company, any other name is treated as a person |
+| `tags` | optional, comma separated |
+| `seoTitle` | optional; replaces "title \| BuildNexa" in the browser tab and search results when the full title is too long (aim under 60 characters) |
+| `image`, `imageAlt` | optional cover, for example `/assets/blog/cover.webp` (file in `public/assets/blog/`); `imageAlt` is then required. Used on the post and as the social-share image (1200x630 works best); without it the site's default card is used |
+| `draft` | `true` keeps it out of the build |
+
+**Formatting:** `##` sections and `###` sub-sections (a single `#` also becomes `##`, because the title is the H1), paragraphs, `**bold**`, `*italic*`, `[links](/ra-billing)`, bullet and numbered lists, `>` quotes, `---` rules, pipe tables, fenced code blocks, and images as `![describe it](/assets/blog/pic.webp)`. Raw HTML is shown as text, not run. Three or more `##` sections add an "On this page" list beside the post.
+
+**What the build does for each post (`scripts/prerender.js`):** writes `dist/blog/<slug>/index.html` with its own title, description and canonical link, `og:type=article` and article tags, `BlogPosting` and breadcrumb structured data, adds the post (and `/blog`) to `dist/sitemap.xml` (the static pages stay listed by hand in `public/sitemap.xml`), and writes `dist/blog/rss.xml`. `/blog` lists every published post, newest first. Each post ends with a "Start the conversation" link and up to three other posts.
+
+**Not done yet:** the post text itself (the example is a draft), a "Blog" link in the top menu (only the footer links to it, so decide where it belongs), pagination and tag pages (the index lists every post, fine for the first few dozen), and per-post images (add the files, then point `image` at them).
+
 ## Thank-you page and conversion
 After the contact form is sent, the visitor is taken to `/thank-you` (`src/pages/ThankYou.jsx`). That page fires Marketing's Google Ads conversion (`AW-18588245083/FQ80CI267MMdENu4yJ9F`, value 1 INR) once. The form sets a `bn_lead_sent` flag in `sessionStorage` and the page clears it, so reloading, bookmarking or opening `/thank-you` directly is not counted. The page is `noindex` and not in the sitemap. If the visitor's browser blocks storage, the page still opens but no conversion is sent.
 

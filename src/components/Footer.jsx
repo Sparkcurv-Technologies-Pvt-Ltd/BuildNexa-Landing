@@ -1,3 +1,5 @@
+import { posts } from "../blog/posts.js";
+
 export default function Footer({ home = "", contact = "#contact" }) {
   return (
     <>
@@ -16,7 +18,7 @@ export default function Footer({ home = "", contact = "#contact" }) {
           </div>
           <nav className="footer__col" aria-label="Company">
             <h3>Company</h3>
-            <ul><li><a href="/">Home</a></li><li><a href={`${home}#about`}>About</a></li><li><a href={`${home}#why`}>Why BuildNexa</a></li><li><a href={`${home}#process`}>Process</a></li><li><a href={`${home}#work`}>Projects</a></li><li><a href={`${home}#faq`}>FAQs</a></li><li><a href={contact}>Contact</a></li></ul>
+            <ul><li><a href="/">Home</a></li><li><a href={`${home}#about`}>About</a></li><li><a href={`${home}#why`}>Why BuildNexa</a></li><li><a href={`${home}#process`}>Process</a></li><li><a href={`${home}#work`}>Projects</a></li><li><a href={`${home}#faq`}>FAQs</a></li>{posts.length > 0 && <li><a href="/blog">Blog</a></li>}<li><a href={contact}>Contact</a></li></ul>
           </nav>
           <nav className="footer__col" aria-label="Highlights">
             <h3>Highlights</h3>

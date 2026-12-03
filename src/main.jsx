@@ -7,6 +7,7 @@ import "./styles/depth.css";
 import "./styles/theme.css";
 import "./styles/device-preview.css";
 import "./styles/decor.css";
+import "./styles/blog.css";
 
 // The production build ships the page prerendered (scripts/prerender.js), so React hydrates it;
 // `yarn dev` serves an empty #root and renders from scratch. The path picks which page

@@ -26,7 +26,7 @@ export default function App({ path = "/" }) {
 
   return (
     <Layout path={path}>
-      <Page />
+      <Page path={path} />
     </Layout>
   );
 }
