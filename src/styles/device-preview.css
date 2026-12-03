@@ -1,21 +1,21 @@
 /* ==========================================================================
-   Device preview: laptop, tablet and phone with a site engineer standing beside them.
+   Device preview: laptop, tablet and phone.
    One box with a fixed aspect ratio; every piece is placed in percentages of it, so the
    group scales as a whole. Palette: charcoal #393F4B, Alice Blue #ECF4F7, burgundy #910029.
    ========================================================================== */
 
 .dp {
   position: relative;
-  isolation: isolate;               /* keeps the glow behind the figure, not behind the page */
+  isolation: isolate;               /* keeps the glow behind the devices, not behind the page */
   width: min(100%, 70rem);
-  aspect-ratio: 100 / 56;
+  aspect-ratio: 100 / 54;
   margin: 0 auto;
 }
 
-/* Soft brand glow behind the engineer and devices. */
+/* Soft brand glow behind the devices. */
 .dp__glow {
   position: absolute; z-index: -1;
-  inset: 14% 4% 6% 20%;
+  inset: 10% 8% 2% 8%;
   border-radius: 999px;
   background: #910029;
   opacity: .34;
@@ -23,19 +23,10 @@
   pointer-events: none;
 }
 
-.dp__engineer {
-  position: absolute; z-index: 1;
-  right: 0; bottom: 0;
-  height: 100%; width: auto; max-width: none;
-  /* the photo ends at the waist: fade it out instead of showing a hard edge */
-  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
-  mask-image: linear-gradient(to bottom, #000 82%, transparent);
-}
-
 .dp__shot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
 
 /* ---- laptop ---- */
-.dp__laptop { position: absolute; z-index: 2; left: 5%; bottom: 7%; width: 66%; }
+.dp__laptop { position: absolute; z-index: 2; left: 9.4%; bottom: 6%; width: 85.8%; }
 .dp__lid {
   margin: 0 5%;
   padding: 1.6% 1.4%;
@@ -69,15 +60,14 @@
   border: 1px solid rgba(255, 255, 255, .18);
   box-shadow: 0 28px 55px -22px rgba(0, 0, 0, .8);
 }
-.dp__tablet { left: 0; width: 25%; aspect-ratio: 4 / 3; padding: .8%; border-radius: 16px; }
+.dp__tablet { left: 2.9%; width: 32.5%; aspect-ratio: 4 / 3; padding: .8%; border-radius: 16px; }
 .dp__tablet .dp__shot { border-radius: 8px; }
-.dp__phone { left: 61%; width: 11.5%; aspect-ratio: 251 / 530; padding: .4%; border-radius: 18px; }
+.dp__phone { left: 82.2%; width: 15%; aspect-ratio: 251 / 530; padding: .4%; border-radius: 18px; }
 .dp__phone .dp__shot { border-radius: 14px; object-position: top; }
 
-/* ---- phones: engineer behind and above, devices across the bottom ---- */
+/* ---- phones: laptop across the top, tablet and phone overlapping its lower corners ---- */
 @media (max-width: 640px) {
-  .dp { aspect-ratio: 100 / 112; }
-  .dp__engineer { right: 50%; transform: translateX(50%); height: 78%; bottom: 22%; }
+  .dp { aspect-ratio: 100 / 62; }
   .dp__laptop { left: 4%; width: 92%; bottom: 10%; }
   .dp__tablet { width: 42%; border-radius: 10px; }
   .dp__phone { left: auto; right: 2%; width: 20%; border-radius: 14px; }
