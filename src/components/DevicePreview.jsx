@@ -1,7 +1,8 @@
 // A laptop, a tablet and a phone showing BuildNexa.
-// The screens are actual BuildNexa screenshots (company names, GSTINs and org name replaced with
-// placeholder data): buildnexa-previewsite.webp on the laptop and (cropped) on the tablet,
-// buildnexa-previewsite-mobile.webp (the app's own mobile layout) on the phone.
+// The screens are actual BuildNexa screenshots of the Project 360 overview, one per device:
+// buildnexa-previewsite.webp (laptop, 1366 px wide), buildnexa-previewsite-tablet.webp (tablet,
+// 1280 px wide, shown cropped to the tablet's 4:3 screen) and buildnexa-previewsite-mobile.webp
+// (the app's own mobile layout on a phone).
 // Styles: device-preview.css. Everything is positioned in percentages of one box, so the whole
 // group scales together and all three devices stay visible at every width.
 
@@ -15,8 +16,8 @@ export default function DevicePreview() {
           <img
             className="dp__shot" loading="lazy" decoding="async"
             src="/assets/img/buildnexa-previewsite.webp"
-            width="1365" height="680"
-            alt="BuildNexa on a laptop: the Companies screen with its sidebar, summary cards and list"
+            width="1366" height="679"
+            alt="BuildNexa on a laptop: the Project 360 overview with its sidebar, progress, key metrics and quick actions"
           />
         </div>
         <div className="dp__base" aria-hidden="true" />
@@ -25,9 +26,9 @@ export default function DevicePreview() {
       <div className="dp__tablet">
         <img
           className="dp__shot" loading="lazy" decoding="async"
-          src="/assets/img/buildnexa-previewsite.webp"
-          width="1365" height="680"
-          alt="BuildNexa on a tablet"
+          src="/assets/img/buildnexa-previewsite-tablet.webp"
+          width="1280" height="644"
+          alt="BuildNexa on a tablet: the Project 360 overview"
         />
       </div>
 
@@ -35,7 +36,7 @@ export default function DevicePreview() {
         <img
           className="dp__shot" loading="lazy" decoding="async"
           src="/assets/img/buildnexa-previewsite-mobile.webp"
-          width="251" height="540"
+          width="600" height="1304"
           alt="BuildNexa's mobile layout on a phone"
         />
       </div>

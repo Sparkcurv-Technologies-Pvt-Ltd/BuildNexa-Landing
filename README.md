@@ -155,7 +155,7 @@ Six clips play in order (`public/assets/video/`, 540p–720p, about 24 MB total)
 ## CTA device preview
 `src/components/DevicePreview.jsx` (used by `Cta.jsx`) + `src/styles/device-preview.css`. A laptop, a tablet and a phone, all placed in percentages of one box so every device shows at every width.
 
-The laptop and tablet use `public/assets/img/buildnexa-previewsite.webp` (the tablet shows a crop of it), the phone `buildnexa-previewsite-mobile.webp`: both are real screenshots of the app's Companies screen with the company names, GSTINs and org name edited to placeholder data. Redact the same fields before replacing them.
+The laptop uses `public/assets/img/buildnexa-previewsite.webp` (1366 px wide), the tablet `buildnexa-previewsite-tablet.webp` (1280 px wide, shown cropped to the tablet's 4:3 screen) and the phone `buildnexa-previewsite-mobile.webp` (600 px wide): real screenshots of the app's Project 360 overview, taken at 1920x1080, 1280x800 and a phone width. Check them for names and figures you do not want public before replacing them.
 
 
 ## Photography
