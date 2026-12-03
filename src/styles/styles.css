@@ -780,9 +780,7 @@ em { font-style: normal; }
 .legal a, .check a { text-decoration: underline; text-underline-offset: 3px; color: var(--text); }
 
 /* Thank-you page */
-.thanks__actions { margin: 28px 0 0; }
-.thanks-hero { min-height: 100svh; display: flex; align-items: center; }
-.thanks { position: relative; z-index: 1; width: 100%; }
+.thanks__actions { margin: 28px 0 48px; }
 
 /* Closing call to action: headline and one line above the devices */
 .cta__title { max-width: 20ch; margin-top: 0; }
@@ -792,3 +790,53 @@ em { font-style: normal; }
 /* An occasional emoji: slightly smaller than the text, always aria-hidden, never gradient-filled */
 .emoji { display: inline-block; font-size: .8em; line-height: 1; vertical-align: .04em; -webkit-text-fill-color: initial; font-style: normal; }
 .eyebrow .emoji { font-size: 1em; letter-spacing: 0; margin-right: .2em; }
+
+/* Thank-you page: text on the left, the construction scene on the right (ConstructionScene.jsx) */
+.thanks { display: grid; gap: 40px 56px; }
+@media (min-width: 900px) {
+  .thanks { grid-template-columns: 1fr minmax(320px, 440px); align-items: center; }
+  .thanks > .ticks { grid-column: 1 / -1; }
+}
+.cscene { display: block; width: 100%; max-width: 440px; height: auto; margin-inline: auto; overflow: visible; }
+.cscene line, .cscene polyline, .cscene path { stroke: var(--c-mist, #D4E2E9); stroke-opacity: .75; stroke-width: 1.5; fill: none; }
+.cscene rect, .cscene polygon { stroke: none; }
+.cscene .cscene__body { fill: rgba(254, 254, 254, .08); stroke: rgba(212, 226, 233, .6); stroke-width: 1; }
+.cscene .cscene__roof { fill: var(--c-crimson, #9A0129); }
+.cscene .cscene__win { fill: var(--c-snow, #FEFEFE); opacity: .9; }
+.cscene .cscene__crane rect:not(.cscene__roof) { fill: rgba(212, 226, 233, .18); stroke: rgba(212, 226, 233, .7); stroke-width: 1; }
+.cscene .cscene__jib { stroke-width: 3; }
+.cscene .cscene__rig line, .cscene .cscene__rig polyline { stroke-opacity: .85; stroke-width: 1.2; }
+.cscene .cscene__rig circle { fill: var(--c-snow, #FEFEFE); }
+
+/* The scene loops: one slow build (about 22 s), a pause on the finished building, then it fades and starts again. */
+.cscene__floor { animation-duration: 22s; animation-iteration-count: infinite; animation-timing-function: linear; }
+.cscene__floor:nth-child(1) { animation-name: cscene-drop-1; }
+.cscene__floor:nth-child(1) .cscene__rig { animation: cscene-rig-1 22s linear infinite; }
+.cscene__floor:nth-child(1) .cscene__win { animation: cscene-light-1 22s linear infinite; }
+.cscene__floor:nth-child(2) { animation-name: cscene-drop-2; }
+.cscene__floor:nth-child(2) .cscene__rig { animation: cscene-rig-2 22s linear infinite; }
+.cscene__floor:nth-child(2) .cscene__win { animation: cscene-light-2 22s linear infinite; }
+.cscene__floor:nth-child(3) { animation-name: cscene-drop-3; }
+.cscene__floor:nth-child(3) .cscene__rig { animation: cscene-rig-3 22s linear infinite; }
+.cscene__floor:nth-child(3) .cscene__win { animation: cscene-light-3 22s linear infinite; }
+.cscene__floor:nth-child(4) { animation-name: cscene-drop-4; }
+.cscene__floor:nth-child(4) .cscene__rig { animation: cscene-rig-4 22s linear infinite; }
+.cscene__floor:nth-child(4) .cscene__win { animation: cscene-light-4 22s linear infinite; }
+.cscene__flag { transform-box: fill-box; transform-origin: 0 100%; animation: cscene-flag 22s linear infinite; }
+@keyframes cscene-drop-1 { 0%, 4.55% { transform: translateY(var(--from)); opacity: 0; animation-timing-function: cubic-bezier(.3, .7, .35, 1); } 5.91% { opacity: 1; } 14.71% { transform: translateY(2px); } 16.36%, 90.91% { transform: none; opacity: 1; } 97.27%, 100% { transform: none; opacity: 0; } }
+@keyframes cscene-rig-1 { 0%, 14.0% { opacity: 1; } 16.36%, 100% { opacity: 0; } }
+@keyframes cscene-light-1 { 0%, 17.27% { opacity: .1; } 21.82%, 90.91% { opacity: .9; } 97.27%, 100% { opacity: .1; } }
+@keyframes cscene-drop-2 { 0%, 21.82% { transform: translateY(var(--from)); opacity: 0; animation-timing-function: cubic-bezier(.3, .7, .35, 1); } 23.18% { opacity: 1; } 31.98% { transform: translateY(2px); } 33.64%, 90.91% { transform: none; opacity: 1; } 97.27%, 100% { transform: none; opacity: 0; } }
+@keyframes cscene-rig-2 { 0%, 31.27% { opacity: 1; } 33.64%, 100% { opacity: 0; } }
+@keyframes cscene-light-2 { 0%, 34.55% { opacity: .1; } 39.09%, 90.91% { opacity: .9; } 97.27%, 100% { opacity: .1; } }
+@keyframes cscene-drop-3 { 0%, 39.09% { transform: translateY(var(--from)); opacity: 0; animation-timing-function: cubic-bezier(.3, .7, .35, 1); } 40.45% { opacity: 1; } 49.25% { transform: translateY(2px); } 50.91%, 90.91% { transform: none; opacity: 1; } 97.27%, 100% { transform: none; opacity: 0; } }
+@keyframes cscene-rig-3 { 0%, 48.55% { opacity: 1; } 50.91%, 100% { opacity: 0; } }
+@keyframes cscene-light-3 { 0%, 51.82% { opacity: .1; } 56.36%, 90.91% { opacity: .9; } 97.27%, 100% { opacity: .1; } }
+@keyframes cscene-drop-4 { 0%, 56.36% { transform: translateY(var(--from)); opacity: 0; animation-timing-function: cubic-bezier(.3, .7, .35, 1); } 57.73% { opacity: 1; } 66.53% { transform: translateY(2px); } 68.18%, 90.91% { transform: none; opacity: 1; } 97.27%, 100% { transform: none; opacity: 0; } }
+@keyframes cscene-rig-4 { 0%, 65.82% { opacity: 1; } 68.18%, 100% { opacity: 0; } }
+@keyframes cscene-light-4 { 0%, 69.09% { opacity: .1; } 73.64%, 90.91% { opacity: .9; } 97.27%, 100% { opacity: .1; } }
+@keyframes cscene-flag { 0%, 70.91% { transform: scale(0); animation-timing-function: cubic-bezier(.3, 1.5, .5, 1); } 75.0%, 90.91% { transform: scale(1); } 97.27%, 100% { transform: scale(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .cscene__floor, .cscene__floor .cscene__rig, .cscene__floor .cscene__win, .cscene__flag { animation: none !important; }
+  .cscene__rig { display: none; }
+}
