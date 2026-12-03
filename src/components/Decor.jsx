@@ -110,5 +110,95 @@ export function DecorBlueprint({ side = "right", tone = "dark" }) {
 
 /* A steel-beam border: a slim riveted strip with a light that slides along it. */
 export function DecorBeam({ edge = "top", tone = "dark" }) {
-  return <div className={wrap("beam", `decor--${edge} decor--${tone}`)} aria-hidden="true" />;
+  return <div className={wrap("beam", `decor--strip decor--${edge} decor--${tone}`)} aria-hidden="true" />;
+}
+
+/* A measuring-tape ruler along an edge; the ticks slowly slide past. */
+export function DecorTape({ edge = "bottom", tone = "dark" }) {
+  return <div className={wrap("tape", `decor--strip decor--${edge} decor--${tone}`)} aria-hidden="true" />;
+}
+
+/* Planned against actual progress: the S-curve a daily progress report is built around. */
+export function DecorChart({ side = "right", tone = "dark" }) {
+  return (
+    <div className={wrap("chart", `decor--${side} decor--${tone}`)} data-inview aria-hidden="true">
+      <svg viewBox="0 0 250 200" focusable="false">
+        <path className="decor__grid" d="M20 170 H236 M20 130 H236 M20 90 H236 M20 50 H236" />
+        <path d="M20 14 V170" />
+        <path className="decor__plan" d="M20 170 C80 168 108 150 124 104 S196 36 236 30" />
+        <path pathLength="1" className="decor__draw decor__actual" style={{ "--n": 0 }} d="M20 170 C70 168 104 156 120 120 S160 90 176 84" />
+        <circle className="decor__accent decor__ping" cx="176" cy="84" r="4.5" />
+        <circle className="decor__ring" cx="176" cy="84" r="9" />
+        <text x="196" y="22">PLAN</text>
+        <text x="132" y="74">ACTUAL</text>
+      </svg>
+    </div>
+  );
+}
+
+/* A scaffold tower with a construction hoist climbing it. */
+export function DecorHoist({ side = "left", tone = "dark" }) {
+  const rungs = Array.from({ length: 10 }, (_, k) => 14 + k * 34);
+  return (
+    <div className={wrap("hoist", `decor--${side} decor--${tone}`)} data-inview aria-hidden="true">
+      <svg viewBox="0 0 160 350" focusable="false">
+        <line x1="44" y1="14" x2="44" y2="350" />
+        <line x1="116" y1="14" x2="116" y2="350" />
+        {rungs.map((y, k) => (
+          <g key={y}>
+            <line x1="44" y1={y} x2="116" y2={y} />
+            {k < rungs.length - 1 && <path d={k % 2 ? `M44 ${y + 34} L116 ${y}` : `M44 ${y} L116 ${y + 34}`} />}
+          </g>
+        ))}
+        <circle className="decor__accent decor__ping" cx="80" cy="6" r="4" />
+        <g className="decor__car">
+          <rect x="52" y="272" width="56" height="6" className="decor__accent" />
+          <rect x="54" y="278" width="52" height="36" rx="3" />
+          <rect x="62" y="285" width="36" height="13" rx="2" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+/* A dump truck driving along a road at the bottom edge of a section. */
+export function DecorRoad({ tone = "dark" }) {
+  const wheel = (cx) => (
+    <g className="decor__wheel" style={{ transformOrigin: `${cx}px 49px` }}>
+      <circle cx={cx} cy="49" r="9" />
+      <path d={`M${cx - 9} 49 H${cx + 9} M${cx} 40 V58`} />
+    </g>
+  );
+  return (
+    <div className={wrap("road", `decor--strip decor--bottom decor--${tone}`)} data-inview aria-hidden="true">
+      <div className="decor__truck">
+        <svg viewBox="0 0 132 62" focusable="false">
+          <g className="decor__bounce">
+            <path d="M8 42 V24 L22 12 H84 V42 Z" />
+            <path d="M88 42 V20 H110 L124 33 V42" />
+            <path d="M94 25 H108 L117 33 H94 Z" />
+            <rect x="4" y="42" width="124" height="4" className="decor__accent" />
+          </g>
+          {wheel(32)}
+          {wheel(100)}
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+/* A brick wall that is laid course by course along an edge. */
+export function DecorBricks({ edge = "bottom", tone = "dark" }) {
+  return (
+    <div className={wrap("bricks", `decor--strip decor--${edge} decor--${tone}`)} data-inview aria-hidden="true">
+      <svg width="100%" height="36" focusable="false">
+        <defs>
+          <pattern id="decor-bricks" width="72" height="24" patternUnits="userSpaceOnUse">
+            <path d="M0 .75 H72 M0 12.75 H72 M0 .75 V12 M36 .75 V12 M18 12.75 V24 M54 12.75 V24" />
+          </pattern>
+        </defs>
+        <rect className="decor__wall" width="100%" height="36" fill="url(#decor-bricks)" />
+      </svg>
+    </div>
+  );
 }

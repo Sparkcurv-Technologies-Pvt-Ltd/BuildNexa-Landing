@@ -1,8 +1,10 @@
+import { DecorBricks } from "./Decor.jsx";
 export default function Contact() {
   return (
     <>
       {/* ============ CONTACT ============ */}
       <section className="section contact" id="contact" aria-labelledby="contact-title">
+        <DecorBricks edge="bottom" />
         <div className="container contact__grid">
           <div className="contact__info">
             <span className="section-index">10</span>

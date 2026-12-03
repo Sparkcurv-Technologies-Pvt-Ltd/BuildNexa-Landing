@@ -1,8 +1,10 @@
+import { DecorTape } from "./Decor.jsx";
 export default function Hero() {
   return (
     <>
       {/* ============ HERO ============ */}
       <section className="hero" id="top" aria-labelledby="hero-title">
+        <DecorTape edge="bottom" />
         <div className="hero__media" aria-hidden="true">
           {/* Clips play in order (js/main.js); reduce-motion and data-saver users see the poster only */}
           <video className="hero__video" data-hero-video muted playsInline preload="none"

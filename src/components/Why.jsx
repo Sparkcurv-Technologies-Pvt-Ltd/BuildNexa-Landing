@@ -1,8 +1,10 @@
+import { DecorHoist } from "./Decor.jsx";
 export default function Why() {
   return (
     <>
       {/* ============ WHY ============ */}
       <section className="section why" id="why" aria-labelledby="why-title">
+        <DecorHoist side="left" tone="light" />
         <div className="container">
           <div className="section-head section-head--split">
             <div>

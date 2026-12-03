@@ -14,7 +14,7 @@
 .decor.is-in { opacity: 1; transform: none; }
 .decor--light { --decor-ink: rgba(47, 53, 64, .34); --decor-accent: rgba(154, 1, 41, .45); }
 .decor svg { display: block; width: 100%; height: auto; overflow: visible; }
-.decor :is(line, polyline, path, circle, rect):not(.decor__accent) { fill: none; stroke: currentColor; stroke-width: 1.7; }
+.decor :is(line, polyline, path, circle, rect):not(.decor__accent, .decor__wall) { fill: none; stroke: currentColor; stroke-width: 1.7; }
 .decor .decor__accent { fill: var(--decor-accent); stroke: none; }
 .decor text { fill: currentColor; stroke: none; font: 600 13px var(--mono, ui-monospace, monospace); letter-spacing: .04em; }
 /* nothing moves until the motif is in view */
@@ -77,11 +77,69 @@
 .decor--bottom { bottom: 0; }
 
 /* ---- small screens: keep the page calm, leave only the beam borders ---- */
-@media (max-width: 1000px) { .decor:not(.decor--beam) { display: none; } }
+@media (max-width: 1000px) { .decor:not(.decor--strip) { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   .decor { opacity: 1; transform: none; transition: none; }
   .decor *, .decor--beam::after { animation: none !important; }
   .decor__draw { stroke-dashoffset: 0; }
+  .decor__ping { opacity: 1; }
+  .decor__ring { opacity: 0; }
+  .decor--bricks svg { clip-path: none; }
+  .decor__truck { left: 12%; transform: none; }
   .decor__hoist, .decor__cable, .decor__load { transform: none; }
 }
+
+/* ==========================================================================
+   More motifs: measuring tape, plan-vs-actual curve, construction hoist, dump truck, brick wall
+   ========================================================================== */
+.decor--strip { left: 0; right: 0; width: auto; opacity: 1; transform: none; transition: none; }
+
+/* measuring tape: ticks slide past slowly; the red mark is the reading */
+.decor--tape { height: 22px; z-index: 1;
+  background:
+    repeating-linear-gradient(90deg, currentColor 0 1.5px, transparent 1.5px 12px) 0 100% / 100% 7px no-repeat,
+    repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 60px) 0 100% / 100% 14px no-repeat,
+    linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
+  animation: decor-tape 40s linear infinite; }
+.decor--tape::after { content: ""; position: absolute; left: 18%; bottom: 0; width: 2px; height: 22px; background: var(--decor-accent); }
+@keyframes decor-tape { to { background-position-x: -60px, -60px, 0; } }
+
+/* plan (dashed) against actual (drawn in), with a pulse on today's reading */
+.decor--chart { width: 260px; top: 26%; }
+.decor--chart.decor--right { margin-right: -110px; }
+.decor--chart.decor--left  { margin-left: -110px; }
+.decor path.decor__grid { stroke-width: 1; stroke-dasharray: 2 6; stroke-opacity: .55; }
+.decor path.decor__plan { stroke-dasharray: 5 6; stroke-opacity: .85; }
+.decor path.decor__actual { stroke-width: 2.6; }
+.decor__ping { opacity: 0; }
+.decor.is-in .decor__ping { animation: decor-pop .5s ease-out 1.8s forwards; }
+.decor__ring { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.decor.is-in .decor__ring { animation: decor-ring 2.2s ease-out 2.1s infinite; }
+@keyframes decor-pop { from { opacity: 0; } to { opacity: 1; } }
+@keyframes decor-ring { from { transform: scale(.45); opacity: .9; } to { transform: scale(2); opacity: 0; } }
+
+/* a scaffold tower with a hoist car climbing it */
+.decor--hoist { width: 160px; top: 14%; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.decor--hoist.decor--left  { margin-left: -60px; }
+.decor--hoist.decor--right { margin-right: -60px; }
+.decor__car { animation: decor-lift 8s ease-in-out infinite alternate; }
+@keyframes decor-lift { from { transform: translateY(0); } to { transform: translateY(-250px); } }
+
+/* a dump truck on a road along the bottom edge */
+.decor--road { height: 66px; z-index: 1; overflow: hidden; }
+.decor--road::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: repeating-linear-gradient(90deg, currentColor 0 14px, transparent 14px 28px); animation: decor-road 1.1s linear infinite; }
+@keyframes decor-road { to { background-position-x: -28px; } }
+.decor__truck { position: absolute; bottom: -1px; left: 0; width: 132px; animation: decor-drive 30s linear infinite; }
+@keyframes decor-drive { from { transform: translateX(-170px); } to { transform: translateX(100vw); } }
+.decor__bounce { animation: decor-bounce .5s ease-in-out infinite alternate; }
+@keyframes decor-bounce { to { transform: translateY(1px); } }
+.decor__wheel { animation: decor-spin .7s linear infinite; }
+
+/* a brick wall, laid one course at a time */
+.decor--bricks { height: 36px; z-index: 1; }
+.decor--bricks svg { display: block; height: 36px; clip-path: inset(100% 0 0 0); }
+.decor--bricks.is-in svg { animation: decor-lay 2.1s steps(3, end) forwards; }
+.decor .decor__wall { fill: url(#decor-bricks); stroke: none; }
+@keyframes decor-lay { to { clip-path: inset(0 0 0 0); } }
