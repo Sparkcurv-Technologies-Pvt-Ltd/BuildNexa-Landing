@@ -167,3 +167,4 @@
   .decor__pulse { stroke-dasharray: none; stroke-opacity: .4; }
   .decor__hubring { opacity: 0; }
 }
+.thanks-hero .decor--crane { top: 20%; }
