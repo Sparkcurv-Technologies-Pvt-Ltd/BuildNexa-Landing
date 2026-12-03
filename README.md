@@ -41,16 +41,27 @@ yarn build                      # writes dist/, including 404.html and one folde
 
 First time only (needs Node 22.9+):
 ```
-cp .env.example .env            # fill in SMTP_*; never commit it
-sudo cp deploy/buildnexa-contact.service /etc/systemd/system/
+cp -n .env.example .env         # fill in SMTP_* (smtp.hostinger.com, port 465); never commit it
+sudo nano /etc/systemd/system/buildnexa-contact.service      # paste the unit below
 sudo systemctl daemon-reload && sudo systemctl enable --now buildnexa-contact
-sudo cp deploy/nginx.conf /etc/nginx/sites-available/buildnexa.io    # back up the existing file first
-sudo ln -sf /etc/nginx/sites-available/buildnexa.io /etc/nginx/sites-enabled/buildnexa.io
-sudo nginx -t && sudo systemctl reload nginx
 ```
-Remove any other enabled nginx file that also claims `buildnexa.io`. Check `root`, the certificate paths and the service's paths against the server before running these. After a later change to `server/contact.js`, run `sudo systemctl restart buildnexa-contact`.
+The service unit (check `WorkingDirectory`, `User` and the path to `node` against the server):
+```ini
+[Unit]
+Description=BuildNexa website contact form API
+After=network.target
 
-**Contact form only** (keeping the server's existing nginx file): set up `.env` and the service as above, skip the two nginx file commands, and add this inside the HTTPS `server { }` block of the existing site file, then run `sudo nginx -t && sudo systemctl reload nginx`:
+[Service]
+WorkingDirectory=/var/www/buildnexa-landing
+ExecStart=/usr/bin/node --env-file-if-exists=.env server/contact.js
+User=www-data
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+```
+Then add this inside the HTTPS `server { }` block of the buildnexa.io nginx file and run `sudo nginx -t && sudo systemctl reload nginx`:
 ```nginx
 location = /api/contact {
     client_max_body_size 16k;
@@ -59,8 +70,11 @@ location = /api/contact {
     proxy_set_header X-Real-IP $remote_addr;
 }
 ```
+After a later change to `server/contact.js`, run `sudo systemctl restart buildnexa-contact`.
 
-Check afterwards:
+A full site file (http and www redirects, HSTS, HTTP/2, caching, real 404s) is kept in the repo's history, not in the folder tree: `git show de315a0:deploy/nginx.conf`. It replaces the existing file instead of adding to it, so back that up and check `root` and the certificate paths first. Remove any other enabled nginx file that also claims `buildnexa.io`.
+
+Check afterwards (the first four only if you installed the full site file):
 ```
 curl -sI https://www.buildnexa.io/            # 301 to https://buildnexa.io/
 curl -sI --http2 https://buildnexa.io/        # HTTP/2 200, Strict-Transport-Security
