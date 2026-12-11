@@ -1,4 +1,5 @@
 import { posts } from "../blog/posts.js";
+import { OPEN_EVENT } from "../consent.js";
 
 export default function Footer({ home = "", contact = "#contact" }) {
   return (
@@ -39,7 +40,10 @@ export default function Footer({ home = "", contact = "#contact" }) {
       
         <div className="footer__bottom">
           <p>© <span data-year>2026</span> BuildNexa. All rights reserved.</p>
-          <a href="/privacy-policy">Privacy Policy</a>
+          <ul>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><button type="button" className="footer__cookie" onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}>Cookie settings</button></li>
+          </ul>
           <a href="#top" className="to-top">Back to top <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>

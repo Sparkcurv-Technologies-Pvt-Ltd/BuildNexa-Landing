@@ -2,6 +2,7 @@ import Chrome from "./Chrome.jsx";
 import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
 import Overlays from "./Overlays.jsx";
+import CookieConsent from "./CookieConsent.jsx";
 import { ROUTES } from "../routes.js";
 
 export default function Layout({ path, children }) {
@@ -17,6 +18,7 @@ export default function Layout({ path, children }) {
       <main id="main">{children}</main>
       <Footer home={home} contact={contact} />
       <Overlays />
+      <CookieConsent />
     </>
   );
 }

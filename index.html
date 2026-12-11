@@ -1,24 +1,43 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <!-- Google tag (container GTM-5MDSP29H). Must stay first in <head>, and only one per page. -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5MDSP29H"></script>
+  <!-- Cookie consent. Must run before the Google tag below. The visitor's choice is kept in
+       localStorage "bn_consent" by the banner (src/components/CookieConsent.jsx, src/consent.js).
+       Until they choose, Google Consent Mode is "denied" (Google Ads gets only cookieless pings)
+       and Microsoft Clarity is not loaded at all. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    (function () {
+      var c = null;
+      try { c = JSON.parse(localStorage.getItem('bn_consent')); } catch (e) {}
+      // A choice older than a year, or from an older version of the banner, counts as no choice.
+      if (!c || c.v !== 1 || !(Date.now() - Date.parse(c.at) < 365 * 864e5)) c = null;
+      var ads = c && c.ads ? 'granted' : 'denied';
+      gtag('consent', 'default', {
+        ad_storage: ads, ad_user_data: ads, ad_personalization: ads,
+        analytics_storage: c && c.analytics ? 'granted' : 'denied',
+        functionality_storage: 'granted', security_storage: 'granted'
+      });
+      gtag('set', 'ads_data_redaction', ads === 'denied');
+      // Microsoft Clarity (project zqyiwjytnc): heatmaps and session recordings. Only with analytics
+      // consent, and only on the live domain so local and preview visits stay out of the recordings.
+      window.bnLoadClarity = function () {
+        if (window.bnClarityLoaded || !/(^|\.)buildnexa\.io$/.test(location.hostname)) return;
+        window.bnClarityLoaded = true;
+        (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "zqyiwjytnc");
+        window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+      };
+      if (c && c.analytics) window.bnLoadClarity();
+    })();
     gtag('js', new Date());
   </script>
-  <!-- Microsoft Clarity (project zqyiwjytnc): heatmaps and session recordings. Loads only on the live
-       domain, so local and preview visits stay out of the recordings. Disclosed in the privacy policy. -->
-  <script>
-    if (/(^|\.)buildnexa\.io$/.test(location.hostname)) {
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "zqyiwjytnc");
-    }
-  </script>
+  <!-- Google tag (container GTM-5MDSP29H). Only one per page. -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5MDSP29H"></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>BuildNexa — Construction ERP for Projects, Procurement &amp; Finance</title>

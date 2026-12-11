@@ -1,0 +1,38 @@
+/* Cookie banner (src/components/CookieConsent.jsx). Bottom-left card; below the toasts (950). */
+.cookie {
+  position: fixed; left: 20px; bottom: 20px; z-index: 900;
+  width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 40px); overflow-y: auto;
+  padding: 22px 22px 18px; border-radius: var(--radius);
+  background: rgba(47, 53, 64, .94); border: 1px solid var(--glass-border, var(--line-strong));
+  -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%);
+  box-shadow: 0 30px 80px -24px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(254, 254, 254, .1);
+  color: var(--text);
+  animation: cookie-in .45s cubic-bezier(.2, .8, .2, 1) both;
+}
+.cookie:focus { outline: none; }
+.cookie:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+@keyframes cookie-in { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .cookie { animation: none; } }
+@media (max-width: 520px) { .cookie { left: 16px; right: 16px; bottom: 16px; width: auto; } }
+
+.cookie__title { font-size: 1.05rem; font-weight: 600; margin: 0 0 8px; }
+.cookie__text { margin: 0; font-size: .9rem; line-height: 1.55; color: var(--muted); }
+.cookie__text a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+.cookie__options { border: 0; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+.cookie__opt { display: grid; grid-template-columns: 18px 1fr; gap: 12px; align-items: start; font-size: .86rem; line-height: 1.5; color: var(--muted); cursor: pointer; }
+.cookie__opt input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: #9A0129; cursor: pointer; }
+.cookie__opt input:disabled { cursor: not-allowed; opacity: .7; }
+.cookie__opt b { display: block; color: var(--text); font-weight: 600; }
+
+.cookie__actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.cookie__actions .btn { --bh: 40px; padding: 0 18px; }
+.cookie__link {
+  margin-right: auto; padding: 8px 2px; background: none; border: 0; cursor: pointer;
+  color: var(--text); font: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: 3px;
+}
+.cookie__link:hover { color: var(--muted); }
+
+/* "Cookie settings" in the footer: a button that looks like the links beside it */
+.footer__cookie { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; }
+.footer__cookie:hover { color: var(--text); }
