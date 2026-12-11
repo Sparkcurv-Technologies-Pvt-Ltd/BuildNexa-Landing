@@ -26,7 +26,7 @@ export default function Footer({ home = "", contact = "#contact" }) {
           </nav>
           <div className="footer__col">
             <h3>Stay in the loop</h3>
-            <form className="newsletter" data-newsletter noValidate>
+            <form className="newsletter" data-newsletter data-clarity-mask="true" noValidate>
               <label htmlFor="nl-email" className="sr-only">Email address</label>
               <input id="nl-email" type="email" placeholder="you@company.com" required autoComplete="email"/>
               <button type="submit" aria-label="Subscribe"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>

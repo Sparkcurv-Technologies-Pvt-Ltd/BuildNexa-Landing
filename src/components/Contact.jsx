@@ -40,7 +40,7 @@ export default function Contact() {
       
           {/* data-endpoint is the contact API (server/contact.js, SMTP to hello@buildnexa.io). Clear it to fall back to the visitor's email app.
                The fallback never reports a send that didn't happen. */}
-          <form className="form" data-contact-form data-endpoint="/api/contact" data-mailto="hello@buildnexa.io" noValidate data-reveal>
+          <form className="form" data-contact-form data-clarity-mask="true" data-endpoint="/api/contact" data-mailto="hello@buildnexa.io" noValidate data-reveal>
             <div className="form__row">
               <div className="field">
                 <input id="f-name" name="name" type="text" autoComplete="name" placeholder=" " required/>

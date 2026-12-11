@@ -4,7 +4,7 @@ import { pageByPath } from "../seo.js";
 
 // Every statement here describes what the site does today. Update this page (and the date) when the
 // contact form, server/contact.js, an embed or a tag in Google Tag Manager changes what is collected.
-const UPDATED = "1 December 2026";
+const UPDATED = "11 December 2026";
 const MAIL = <a href="mailto:hello@buildnexa.io">hello@buildnexa.io</a>;
 const out = (href, label) => <a href={href} target="_blank" rel="noopener">{label}</a>;
 
@@ -46,14 +46,17 @@ export default function PrivacyPolicy() {
           </ul>
           <p>Google explains {out("https://policies.google.com/technologies/partner-sites", "how it uses information from websites that use its services")}.</p>
 
+          <h2>How we improve this website</h2>
+          <p>We use Microsoft Clarity to see how visitors use this website, so that we can make it easier to use. Clarity records how you move around our pages, such as mouse movements, clicks, scrolling and the pages you visit, and shows them to us as heatmaps and replays of visits. It uses cookies and similar technology, and collects details such as your browser, device and approximate location. What you type into the forms on this website is hidden before anything is sent to Microsoft. The data is stored by Microsoft and may be processed outside India. See {out("https://privacy.microsoft.com/privacystatement", "Microsoft’s Privacy Statement")}. You can block Clarity’s cookies in your browser settings.</p>
+
           <h2>Other services on this website</h2>
           <p>Fonts are loaded from Google Fonts, and the office map on our contact sections is provided by Google Maps. To load them your browser connects to Google, which receives your IP address and browser details, and the map may set cookies. See {out("https://policies.google.com/privacy", "Google’s Privacy Policy")}.</p>
 
           <h2>Who receives your information</h2>
-          <p>Google, as described above, and the companies that provide our website hosting and email, who handle it for us. We may also disclose information when the law requires it. Some of these companies may process information outside India.</p>
+          <p>Google and Microsoft, as described above, and the companies that provide our website hosting and email, who handle it for us. We may also disclose information when the law requires it. Some of these companies may process information outside India.</p>
 
           <h2>How long we keep it</h2>
-          <p>We keep enquiries for as long as we need them to respond and to keep a record of our business discussions, or until you ask us to delete them, unless the law requires us to keep them. Google decides how long its cookies last.</p>
+          <p>We keep enquiries for as long as we need them to respond and to keep a record of our business discussions, or until you ask us to delete them, unless the law requires us to keep them. Google and Microsoft decide how long their cookies last.</p>
 
           <h2>Your choices and rights</h2>
           <p>You can ask us for a copy of the information we hold about you, ask us to correct or delete it, or ask us to stop contacting you. Email {MAIL}. We may need to confirm who you are before we act.</p>
