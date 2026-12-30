@@ -6,14 +6,15 @@ export default function Compliance() {
         <div className="container">
           <div className="local__inner" data-reveal>
             <div className="local__col">
-              <p className="eyebrow">Built for how contracting works here</p>
-              <h2 id="local-title" className="local__title">Compliance and billing, <em>handled natively.</em></h2>
-              <ul className="local__chips"><li>GST tax codes</li><li>TDS register · 194C / 194I / 194J / 194Q</li><li>Retention &amp; TDS defaults per client</li><li>RA / running-account bills</li><li>Statutory approvals with expiry alerts</li><li>Period lock &amp; year-end</li><li>Weighbridge tickets</li></ul>
+              <h2 id="local-title" className="local__title">Built for how contracting works here. <em>Compliance and billing, handled natively.</em></h2>
+              <p className="local__lead">RA bills, retention, GST, TDS and an auditor who wants Tally. BuildNexa was built in this grammar, not translated into it.</p>
             </div>
-            <div className="local__col">
-              <p className="eyebrow">Works with the tools you already use</p>
-              <ul className="local__tools"><li><b>Tally</b><span>Ledger export (XML)</span></li><li><b>Excel</b><span>Workbook import</span></li><li><b>CSV</b><span>Export on every table</span></li><li><b>WhatsApp</b><span>Reminders</span></li><li><b>Email</b><span>Approvals &amp; alerts</span></li><li><b>Invoices</b><span>Upload to auto-fill bills</span></li></ul>
-            </div>
+            <ul className="points points--two">
+              <li><b>RA billing</b><span>Contract value multiplied by cumulative percentage complete, less amounts already billed.</span></li>
+              <li><b>Tax</b><span>GST tax codes and a TDS register for 194C, 194I, 194J and 194Q, with retention and TDS defaults per client.</span></li>
+              <li><b>Control</b><span>Statutory approval expiry alerts, period lock, year end and a complete audit log.</span></li>
+              <li><b>Familiar tools</b><span>Tally compatible XML export, Excel workbook import, CSV export, WhatsApp reminders and email approvals.</span></li>
+            </ul>
           </div>
         </div>
       </section>

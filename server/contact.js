@@ -4,12 +4,8 @@
 import http from "node:http";
 import { pathToFileURL } from "node:url";
 import nodemailer from "nodemailer";
+import { LIVE_SITES, NOTE_MAX, PAINS } from "../src/data/leadForm.js";
 
-const SERVICES = [
-  "Projects & DPR", "Procurement", "Inventory & Stores", "Finance & Accounting",
-  "Clients & Billing", "Assets, Plant & Production", "Full platform", "Not sure yet",
-];
-const CONTACT_PREFS = ["Email", "Phone", "WhatsApp"];
 const MAX_BODY_BYTES = 16 * 1024;
 const RATE_LIMIT = { max: 5, windowMs: 10 * 60 * 1000 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -22,36 +18,41 @@ function validate(d) {
   const errors = [];
   const name = oneLine(d.name);
   const email = oneLine(d.email);
-  const service = oneLine(d.service);
-  const message = String(d.message ?? "").trim();
-  if (!name || name.length > 100) errors.push("name");
+  const company = oneLine(d.company);
+  if (name.length < 2 || name.length > 100) errors.push("name");
   if (!EMAIL_RE.test(email) || email.length > 254) errors.push("email");
-  if (!SERVICES.includes(service)) errors.push("service");
-  if (message.length < 10 || message.length > 5000) errors.push("message");
-  if (!d.consent) errors.push("consent");
-  if (d.contact_pref && !CONTACT_PREFS.includes(d.contact_pref)) errors.push("contact_pref");
   if (!PHONE_RE.test(oneLine(d.phone))) errors.push("phone");
-  if (oneLine(d.company).length > 120) errors.push("company");
+  if (company.length < 2 || company.length > 120) errors.push("company");
+  if (d.live_sites && !LIVE_SITES.includes(d.live_sites)) errors.push("live_sites");
+  if (!PAINS.includes(d.pain)) errors.push("pain");
+  if (String(d.pain_note ?? "").trim().length > NOTE_MAX) errors.push("pain_note");
+  if (!d.consent) errors.push("consent");
   return errors;
 }
 
+// "6 to 10" -> "6 to 10 live sites", for the subject line
+function sitesText(sites) {
+  if (sites === "None yet") return "no live sites yet";
+  return `${sites.toLowerCase()} live site${sites === "1" ? "" : "s"}`;
+}
+
 function buildMail(d, to, from) {
-  const name = oneLine(d.name);
+  const company = oneLine(d.company);
   const lines = [
-    `Name: ${name}`,
+    `Name: ${oneLine(d.name)}`,
     `Email: ${oneLine(d.email)}`,
     `Phone: ${oneLine(d.phone)}`,
-    `Company: ${oneLine(d.company) || "-"}`,
-    `Interested in: ${oneLine(d.service)}`,
-    `Preferred contact: ${d.contact_pref || "-"}`,
+    `Company: ${company}`,
+    `Live sites: ${d.live_sites || "-"}`,
+    `What hurts most: ${d.pain}`,
     "",
-    String(d.message).trim(),
+    String(d.pain_note ?? "").trim() || "(no note)",
   ];
   return {
     from,
     to,
     replyTo: oneLine(d.email),
-    subject: `New enquiry: ${oneLine(d.service)} from ${name}`,
+    subject: `New demo request: ${company}${d.live_sites ? `, ${sitesText(d.live_sites)}` : ""}`,
     text: lines.join("\n"),
   };
 }

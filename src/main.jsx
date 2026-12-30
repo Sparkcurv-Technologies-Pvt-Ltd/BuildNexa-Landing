@@ -5,6 +5,7 @@ import "./styles/glass.css";
 import "./styles/kit.css";
 import "./styles/depth.css";
 import "./styles/theme.css";
+import "./styles/home.css";
 import "./styles/device-preview.css";
 import "./styles/decor.css";
 import "./styles/blog.css";

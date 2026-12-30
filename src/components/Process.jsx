@@ -1,11 +1,11 @@
 import { DecorBuild, DecorGears } from "./Decor.jsx";
 const STAGES = [
-  { n: "01", title: "Organisation setup", body: "Companies, chart of accounts, tax codes, numbering and approval workflows.", doc: "PO/FY2627/####", tag: "Masters" },
-  { n: "02", title: "Client & project", body: "Client with GSTIN and retention defaults, then the project and its contract value.", doc: "SPV-001 · 120 MWp", tag: "Clients · Projects" },
-  { n: "03", title: "WBS & weightages", body: "Engineering, Procurement and Construction items whose weightages drive % complete.", doc: "412 items · 100%", tag: "WBS" },
-  { n: "04", title: "Procure & build", body: "POs, GRNs, work orders and JMRs post straight into the DPR.", doc: "GRN/FY2627/0087", tag: "Procurement · DPR" },
-  { n: "05", title: "Bill & collect", body: "RA bills on cumulative % complete, client payments and the client ledger.", doc: "RA-07 · 64% billed", tag: "RA bills · Payments" },
-  { n: "06", title: "Close & audit", body: "Period close, financial statements and a Tally export for your auditor.", doc: "Mar-27 · locked", tag: "Reports · Tally" },
+  { n: "01", title: "Set up", body: "Companies, accounts, tax codes and approvals.", doc: "PO/FY2627/####", tag: "Masters" },
+  { n: "02", title: "Win the work", body: "Client, contract value and retention defaults.", doc: "SPV-001 · 120 MWp", tag: "Clients · Projects" },
+  { n: "03", title: "Plan", body: "WBS and weightages drive percentage complete.", doc: "412 items · 100%", tag: "WBS" },
+  { n: "04", title: "Procure and build", body: "POs, GRNs, work orders and JMRs feed the DPR.", doc: "GRN/FY2627/0087", tag: "Procurement · DPR" },
+  { n: "05", title: "Bill and collect", body: "RA bills, payments and client ledger.", doc: "RA-07 · 64% billed", tag: "RA bills · Payments" },
+  { n: "06", title: "Close and audit", body: "Period close, statements and Tally export.", doc: "Mar-27 · locked", tag: "Reports · Tally" },
 ];
 
 export default function Process() {
@@ -20,9 +20,6 @@ export default function Process() {
             <span className="section-index">06</span>
             <p className="eyebrow" data-reveal>How a project travels</p>
             <h2 id="process-title" className="section-title" data-split>From setup to audit, <em>one connected journey.</em></h2>
-            <p className="section-lead" data-reveal style={{ "--d": ".08s" }}>
-              Every stage hands its documents to the next — nothing is re-typed, and every number traces back to the document that caused it.
-            </p>
           </div>
 
           <div className="chain" data-reveal>

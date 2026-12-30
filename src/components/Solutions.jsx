@@ -17,21 +17,18 @@ export default function Solutions() {
             <div className="solutions__steps">
               <article className="sol-step is-active" data-step="0">
                 <span className="sol-step__k">01 — Materials</span>
-                <h3>A Materials DPR that updates itself.</h3>
-                <p>Tag a purchase-order line to a WBS item. When the PO is approved, quantity ordered fills in; when stores post the GRN, quantity received does too — and cancellations recompute it back.</p>
-                <ul className="ticks"><li>PO lines carry the WBS item</li><li>GRN updates stock and the DPR together</li><li>Purchase bill 3-way matched to the GRN</li></ul>
+                <h3>Purchase order to progress</h3>
+                <p>PO and GRN lines carry a WBS item, so ordered and received quantities fill the Materials DPR automatically. Cancel a document and the figures recalculate.</p>
               </article>
               <article className="sol-step" data-step="1">
                 <span className="sol-step__k">02 — Subcontracts</span>
-                <h3>Subcontract work billed on measured quantity.</h3>
-                <p>Work orders carry WBS items too. Site records a contractor JMR — capped at the work-order quantity plus 10% — and the service bill raised on it books the cost and moves the Construction DPR.</p>
-                <ul className="ticks"><li>JMR capped at work-order quantity + 10%</li><li>Retention and TDS split on posting</li><li>Cost entry booked to the project</li></ul>
+                <h3>Measured work to service bill</h3>
+                <p>Work orders carry WBS items too. A JMR, capped at the work order quantity plus ten percent, becomes a service bill that books cost, splits retention and TDS, and moves the Construction DPR.</p>
               </article>
               <article className="sol-step" data-step="2">
                 <span className="sol-step__k">03 — Control</span>
-                <h3>Books you can close with confidence.</h3>
-                <p>Every night the platform checks journal balance, stock against the ledger, GRIR clearing, postings after period lock, AR/AP tie-outs and duplicate postings — and alerts admins if anything is off.</p>
-                <ul className="ticks"><li>9 automated integrity checks</li><li>Period lock &amp; year-end</li><li>Cancel guard with reversal entries</li></ul>
+                <h3>Daily posting to clean close</h3>
+                <p>Nine nightly integrity checks test journals, stock, GRIR, receivables, payables and duplicate postings. Errors surface the next morning, not at audit.</p>
               </article>
             </div>
       

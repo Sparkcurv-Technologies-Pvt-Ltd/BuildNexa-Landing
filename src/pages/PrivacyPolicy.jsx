@@ -4,7 +4,7 @@ import { pageByPath } from "../seo.js";
 
 // Every statement here describes what the site does today. Update this page (and the date) when the
 // contact form, server/contact.js, an embed or a tag in Google Tag Manager changes what is collected.
-const UPDATED = "11 December 2026";
+const UPDATED = "30 December 2026";
 const MAIL = <a href="mailto:hello@buildnexa.io">hello@buildnexa.io</a>;
 const out = (href, label) => <a href={href} target="_blank" rel="noopener">{label}</a>;
 
@@ -26,13 +26,13 @@ export default function PrivacyPolicy() {
           <p>This policy covers this website only. It does not cover the information that customers keep inside the BuildNexa software.</p>
 
           <h2>Information you send us</h2>
-          <p><strong>Contact form.</strong> Your name, work email, phone number, company name (optional), what you are interested in, how you prefer to be contacted, and your message. The form sends these to our mailbox, {MAIL}. We use them to reply to your enquiry and arrange a demonstration, and you agree to being contacted when you tick the box on the form.</p>
+          <p><strong>Demo form.</strong> Your name, work email, phone number, company name, what hurts most today and, if you choose to give them, how many live sites you run and a note. The form sends these to our mailbox, {MAIL}. We use them to reply to your enquiry and arrange a demonstration, and you agree to being contacted when you tick the box on the form.</p>
           <p><strong>Email and updates.</strong> If you email us, we receive your email address and what you write. The “Stay in the loop” box opens your own email app with a message to us; nothing reaches us until you send it.</p>
 
           <h2>Information collected automatically</h2>
           <ul>
             <li><strong>Server records.</strong> Like most websites, our web server may record your IP address, browser type, the page requested and the time. We use this to run and protect the site.</li>
-            <li><strong>Spam protection.</strong> When you submit the contact form, your IP address is held in the server’s memory to limit repeated messages. It is not saved to a database.</li>
+            <li><strong>Spam protection.</strong> When you submit the demo form, your IP address is held in the server’s memory to limit repeated messages. It is not saved to a database.</li>
           </ul>
 
           <h2>Your cookie choice</h2>

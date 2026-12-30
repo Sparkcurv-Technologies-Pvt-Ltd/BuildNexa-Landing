@@ -14,10 +14,9 @@ export default function About() {
             <div className="about__copy">
               <span className="section-index">01</span>
               <p className="eyebrow eyebrow--dark" data-reveal>About BuildNexa</p>
-              <h2 id="about-title" className="section-title" data-split>Construction software built for <em>how sites really work.</em></h2>
+              <h2 id="about-title" className="section-title" data-split>Construction management software <em>by BuildNexa</em></h2>
               <span className="divider" aria-hidden="true"></span>
-              <p className="about__lead" data-reveal>BuildNexa is a single, integrated system for running a construction or solar EPC business — from raising a purchase indent, to receiving material on site, to billing the client for progress achieved, to closing the books at month-end.</p>
-              <p className="about__lead" data-reveal style={{ "--d": ".08s" }}>Every transactional document is connected: money and stock always trace back to the document that caused them, and every module feeds the same General Ledger and the same Daily Progress Report.</p>
+              <p className="about__lead" data-reveal>Projects seldom lose money in one dramatic moment. They lose it in small gaps between site, stores and accounts. BuildNexa, a construction ERP built for Indian contracting, closes those gaps at the source. Indent, GRN, JMR, RA bill and ledger speak to one another, so progress, material and money remain one truth.</p>
               <a href="#services" className="btn btn--primary" data-reveal style={{ "--d": ".14s" }}><span>See what it covers</span><svg className="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
           </div>
@@ -25,15 +24,15 @@ export default function About() {
           <div className="about__cols">
             <div className="about__col" data-reveal>
               <h3>One record per project</h3>
-              <p>Every PO, GRN, service bill, RA bill, cost entry and journal carries the project it belongs to — so project numbers and company books never drift apart.</p>
+              <p>Every PO, GRN, service bill, RA bill and journal carries its project.</p>
             </div>
             <div className="about__col" data-reveal style={{ "--d": ".1s" }}>
-              <h3>Progress you don’t re-type</h3>
-              <p>Tag a PO, GRN or work-order line to a WBS item and the Materials and Construction DPR update themselves — through cancellations too.</p>
+              <h3>Progress without retyping</h3>
+              <p>WBS linked documents update the daily progress report themselves.</p>
             </div>
             <div className="about__col" data-reveal style={{ "--d": ".2s" }}>
-              <h3>Books that stay correct</h3>
-              <p>Closed periods can’t be posted into, cancellations reverse instead of edit, and a nightly integrity check ties stock, GRIR, AR and AP back to the ledger.</p>
+              <h3>Books under watch</h3>
+              <p>Closed periods stay closed, corrections reverse cleanly, and nine checks run every night.</p>
             </div>
           </div>
         </div>

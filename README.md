@@ -70,7 +70,7 @@ location = /api/contact {
     proxy_set_header X-Real-IP $remote_addr;
 }
 ```
-After a later change to `server/contact.js`, run `sudo systemctl restart buildnexa-contact`.
+After a later change to `server/contact.js` or `src/data/leadForm.js`, run `sudo systemctl restart buildnexa-contact` straight after the build. An old service rejects a new form.
 
 A full site file (http and www redirects, HSTS, HTTP/2, caching, real 404s) is kept in the repo's history, not in the folder tree: `git show de315a0:deploy/nginx.conf`. It replaces the existing file instead of adding to it, so back that up and check `root` and the certificate paths first. Remove any other enabled nginx file that also claims `buildnexa.io`.
 
@@ -100,7 +100,7 @@ Crimson on charcoal is 1.4:1, so on dark surfaces crimson is used only as a fill
 
 **Type:** Bricolage Grotesque for headings, buttons, nav and labels (bold 700 for display, medium 500 for UI), and Inter for body copy. The hero title and closing call-to-action are 60px, section headings 52px.
 
-Radius is 18px for cards and pill-shaped for buttons. Blur is 16px, applied only to the navbar, hero panel, quick-access strip, service cards, form, dialogs and toasts. Without `backdrop-filter`, these surfaces fall back to near-opaque charcoal.
+Radius is 18px for cards and pill-shaped for buttons. Blur is 16px, applied only to the navbar, service cards, dialogs and toasts. The demo form is solid charcoal, so it stays readable over the hero video. Without `backdrop-filter`, these surfaces fall back to near-opaque charcoal.
 
 ## Content sources
 - **Product facts** come from the BuildNexa repo: `memory/docs/platform_module_guide.md`, `memory/docs/user_manual.md`, the app's sidebar (`navConfig.js`), routes (`App.js`) and roles (`backend/app/models/enums.py`).
@@ -154,7 +154,9 @@ Posts are Markdown files in `content/blog/`, one file per post. Nothing about th
 After the contact form is sent, the visitor is taken to `/thank-you` (`src/pages/ThankYou.jsx`). That page fires Marketing's Google Ads conversion (`AW-18588245083/FQ80CI267MMdENu4yJ9F`, value 1 INR) once. The form sets a `bn_lead_sent` flag in `sessionStorage` and the page clears it, so reloading, bookmarking or opening `/thank-you` directly is not counted. The page is `noindex` and not in the sitemap. If the visitor's browser blocks storage, the page still opens but no conversion is sent.
 
 ## Contact form
-- **Sending:** the form POSTs JSON to `/api/contact` (`data-endpoint` in `src/components/Contact.jsx`). The API in `server/contact.js` validates the fields, then emails them to `hello@buildnexa.io` over SMTP, with the visitor's address as Reply-To.
+- **One form:** `src/components/LeadForm.jsx` is the demo form in the home page's top section (`#contact`) and at the bottom of the topic pages. The home page ends with the office details only (`#office`).
+- **Fields:** name, work email, phone, company, what hurts most and consent are required; live sites and the note are optional. The choices are in `src/data/leadForm.js`, shared with the API, so after changing them rebuild the site **and** restart `buildnexa-contact`.
+- **Sending:** the form POSTs JSON to `/api/contact` (`data-endpoint` in `src/components/LeadForm.jsx`). The API in `server/contact.js` validates the fields, then emails them to `hello@buildnexa.io` over SMTP, with the visitor's address as Reply-To.
 - **Phone:** required, 8 to 18 digits (spaces, brackets, dashes and a leading + allowed). Checked in the form and again in `server/contact.js`.
 - **Setup:** copy `.env.example` to `.env` and fill in the `SMTP_*` values. `SMTP_FROM` must be an address your SMTP account may send from. The domain's mail is on Hostinger: `SMTP_HOST=smtp.hostinger.com`, `SMTP_PORT=465` (587 did not get through from the development network), `SMTP_USER` the mailbox address, `SMTP_PASSWORD` its password in quotes.
 - **Run locally:** `yarn dev` (site on :5173) and `yarn server` (API on :8787) in two terminals. Vite proxies `/api` to the API.

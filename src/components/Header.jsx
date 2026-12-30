@@ -24,7 +24,7 @@ export default function Header({ home = "", contact = "#contact" }) {
           <kbd><span data-kbd-mod>Ctrl</span> K</kbd>
         </button>
         <a href={contact} className="btn btn--sm btn--primary header__cta">
-          <span>Request a demo</span><svg className="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          <span>Get Demo</span><svg className="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
         <button className="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-toggle>
           <span></span><span></span>
@@ -46,7 +46,7 @@ export default function Header({ home = "", contact = "#contact" }) {
         </ol>
       </nav>
       <div className="mobile-menu__foot">
-        <a href={contact} className="btn btn--primary"><span>Request a demo</span><svg className="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href={contact} className="btn btn--primary"><span>Get Demo</span><svg className="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       </div>
     </>

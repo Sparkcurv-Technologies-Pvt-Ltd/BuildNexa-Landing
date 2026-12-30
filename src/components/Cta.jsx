@@ -13,13 +13,13 @@ export default function Cta() {
           <div className="cta__marquee-track"><span>Let's build — Let's build — Let's build — Let's build — </span><span>Let's build — Let's build — Let's build — Let's build — </span></div>
         </div>
         <div className="container cta__content">
-          <h2 id="cta-title" className="cta__title" data-split>Have something ambitious in mind? <em>Let's engineer it together.</em> <span className="emoji" aria-hidden="true">🤝</span></h2>
-          <p className="cta__lead" data-reveal>See BuildNexa on your own projects: a walkthrough built around how your teams work today.</p>
+          <h2 id="cta-title" className="cta__title" data-split>Have something ambitious in mind? <em>Let us engineer it together.</em> <span className="emoji" aria-hidden="true">🤝</span></h2>
+          <p className="cta__lead" data-reveal>See BuildNexa on your own projects, in a walkthrough built around how your teams work today.</p>
 
           <DevicePreview />
 
           <div className="cta__actions" data-reveal style={{ "--d": ".3s" }}>
-            <a href="#contact" className="btn btn--primary btn--xl" data-magnetic><span>Start the conversation</span><svg className="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="#contact" className="btn btn--primary btn--xl" data-magnetic><span>Book my walkthrough</span><svg className="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a href="mailto:hello@buildnexa.io" className="cta__mail">hello@buildnexa.io</a>
           </div>
         </div>

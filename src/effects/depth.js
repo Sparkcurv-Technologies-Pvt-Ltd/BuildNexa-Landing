@@ -46,8 +46,8 @@ function block1() {
   }
 
   const hero = $(".hero");
-  const heroContent = $(".hero__content");
-  const heroMeta = $(".hero__meta");
+  const heroContent = $$(".hero__content");
+  const heroStacked = window.matchMedia("(max-width: 1000px)"); // the form sits below the text: no drift over it
   const heroFloat = $(".hero__float");
   // The hero photo is the far layer; the generated skyline is only used when no photo is present.
   const heroMedia = $(".hero__media");
@@ -96,7 +96,7 @@ function block1() {
   assignColumns();
   window.addEventListener("load", assignColumns);
 
-  const slabs = $$(".why .bento, .faq .acc-list, .form"); // not .quick__grid: it overlaps the hero video, so it stays still while the hero scrolls
+  const slabs = $$(".why .bento, .faq .acc-list"); // not .form: it must stay still while someone types
   const solutions = $("#solutions");
   const consoleEl = $(".console");
 
@@ -123,9 +123,10 @@ function block1() {
         if (heroMedia) heroMedia.style.translate = `${(smx * -14).toFixed(1)}px ${(y * 0.4).toFixed(1)}px`;
         if (skyBack) skyBack.style.translate = `${(smx * -18).toFixed(1)}px ${(y * 0.32).toFixed(1)}px`;
         if (skyFront) skyFront.style.translate = `${(smx * -42).toFixed(1)}px ${(y * 0.12).toFixed(1)}px`;
-        heroContent.style.translate = `0 ${(y * 0.28).toFixed(1)}px`;
-        heroContent.style.opacity = (1 - p * 1.25).toFixed(3);
-        heroMeta.style.opacity = (1 - p * 2.5).toFixed(3);
+        heroContent.forEach((el) => {
+          el.style.translate = heroStacked.matches ? "" : `0 ${(y * 0.28).toFixed(1)}px`;
+          el.style.opacity = heroStacked.matches ? "" : (1 - p * 1.25).toFixed(3);
+        });
         if (heroFloat) heroFloat.style.translate = `0 ${(y * -0.35).toFixed(1)}px`;
       }
     }

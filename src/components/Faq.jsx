@@ -1,6 +1,7 @@
 import { DecorSkyline } from "./Decor.jsx";
-import { FAQS, faqSchema } from "../data/faqs.js";
+import { faqsByIds, faqSchema } from "../data/faqs.js";
 
+const FAQS = faqsByIds(["what-is-buildnexa", "excel-import", "dpr-sync", "gst-tds", "tally", "cancel-mistake", "mobile"]);
 const schema = faqSchema(FAQS);
 
 export default function Faq() {

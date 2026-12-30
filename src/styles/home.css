@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Demo form card, labelled points, industry cards and the office block.
+   Loaded after theme.css.
+   ========================================================================== */
+
+/* ---------- Demo form ---------- */
+/* Solid, so the text is readable over any video frame */
+.lead { background: var(--c-charcoal); -webkit-backdrop-filter: none; backdrop-filter: none; gap: 14px; padding: clamp(20px, 2.2vw, 30px); }
+.lead__title { margin: 0; font-size: clamp(1.35rem, 2vw, 1.65rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
+.lead__head p { margin-top: 6px; color: var(--c-mist); font-size: .94rem; line-height: 1.5; }
+.lead .form__row { gap: 14px 22px; }
+.lead .field :is(input, select, textarea) { padding: 24px 0 8px; font-size: 1rem; }
+.lead .field label { top: 24px; font-size: .95rem; }
+.lead .field textarea { min-height: 57px; }
+/* Topic pages: keep the card its own height beside the tall details panel, so the button stays in view */
+.lead > .field--area { flex: none; }
+.contact .lead { align-self: start; position: sticky; top: calc(var(--header-h) + 40px); }
+.contact .lead .field textarea { min-height: 110px; }
+@media (max-width: 900px) { .contact .lead { position: static; } }
+/* Pick lists always show a value ("Select"), so their label stays above it */
+.lead .field select { padding-right: 20px; text-overflow: ellipsis; }
+.lead .field select ~ label { transform: translateY(-22px) scale(.8421); color: var(--c-mist); white-space: nowrap; }
+.lead .check { font-size: .86rem; line-height: 1.45; }
+.lead .field__err { margin-top: 4px; }
+.lead .form__foot { margin-top: 4px; }
+.hero .lead .btn { flex: 1 0 auto; }
+.hero .lead .form__status:empty { display: none; }
+@media (max-width: 600px) { .lead .btn { width: 100%; } }
+@media (hover: none) { .lead .check { padding-block: 12px; } .seg__btn { min-height: 44px; } }
+
+/* ---------- Labelled points (Compliance, Cost of leakage) ---------- */
+.points { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.points--two { grid-template-columns: repeat(2, 1fr); }
+.points li { display: grid; gap: 6px; align-content: start; padding: 20px; border-radius: 14px; background: rgba(254,254,254, 0.05); border: 1px solid var(--glass-line-soft); }
+.points b { font-family: var(--font); font-size: 1.08rem; font-weight: 500; }
+.points span { color: var(--c-mist); font-size: .93rem; line-height: 1.5; }
+.compare .points { margin-bottom: clamp(40px, 5vw, 64px); }
+@media (max-width: 1000px) { .points { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .points { grid-template-columns: 1fr; } }
+
+/* ---------- Smaller headings inside a section ---------- */
+.sub-title { margin: 0; font-size: clamp(1.4rem, 2.2vw, 1.9rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
+.compare .sub-title { margin-bottom: 20px; }
+.sub-head { display: grid; gap: 10px; margin: clamp(56px, 7vw, 88px) 0 28px; }
+.sub-head p { color: var(--text-on-light-muted); max-width: 60ch; }
+
+/* ---------- Industries ---------- */
+.industries { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.industry { padding: 22px; border-radius: var(--radius); background: var(--c-white); border: 1px solid rgba(47,53,64, 0.1); box-shadow: 0 8px 32px rgba(47,53,64, 0.06); }
+.industry__icon { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 16px; border-radius: 14px; background: var(--c-crimson); }
+.industry__icon svg { width: 24px; height: 24px; fill: none; stroke: var(--c-white); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.industry h3 { font-size: 1.12rem; font-weight: 500; letter-spacing: -0.01em; color: var(--c-charcoal); }
+.industry p { margin-top: 6px; font-size: .93rem; line-height: 1.5; color: var(--text-on-light-muted); }
+@media (max-width: 1000px) { .industries { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {
+  .industries { grid-template-columns: 1fr; gap: 12px; }
+  .industry { display: grid; grid-template-columns: 46px 1fr; column-gap: 16px; padding: 18px; }
+  .industry__icon { grid-row: span 2; margin: 0; }
+  .industry p { margin-top: 2px; }
+}
+
+/* ---------- Office block (home page) ---------- */
+.contact--office .contact__grid { gap: 24px; }
+.contact--office .contact__info { position: static; }
+.contact--office .contact__map { display: flex; flex-direction: column; margin: 0; border-radius: var(--radius); }
+.contact--office .contact__map iframe { flex: 1; min-height: 300px; }

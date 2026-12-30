@@ -84,44 +84,6 @@ function block1() {
      ---------------------------------------------------------------------- */
   onceInView($$("[data-inview]"), (el) => el.classList.add("is-in"), { threshold: 0.25 });
 
-  /* ----------------------------------------------------------------------
-     [React Bits] ScrollVelocity — marquee speeds up & flips with scroll
-     ---------------------------------------------------------------------- */
-  const marquee = $(".marquee");
-  if (marquee && !reduceMotion) {
-    const track = $(".marquee__track", marquee);
-    const list = $(".marquee__list", marquee);
-    marquee.classList.add("is-velocity");
-    let x = 0, dir = 1, vel = 0, lastY = window.scrollY, lastT = performance.now(), running = false, visible = false, hover = false;
-    const BASE = 50; // px per second
-    let w = list.offsetWidth;
-    new ResizeObserver(() => (w = list.offsetWidth)).observe(list); // also catches late web-font loads
-    const loop = (now) => {
-      if (!visible) { running = false; return; }
-      const dt = Math.min((now - lastT) / 1000, 0.05);
-      lastT = now;
-      const y = window.scrollY;
-      const dy = y - lastY;
-      lastY = y;
-      vel += (dy / Math.max(dt, 0.001) - vel) * 0.1; // smoothed px/s
-      if (Math.abs(dy) > 0.5) dir = dy > 0 ? 1 : -1;
-      const boost = 1 + Math.min(Math.abs(vel) / 220, 6);
-      x -= BASE * boost * dir * dt * (hover ? 0.15 : 1);
-      if (x <= -w) x += w;
-      if (x > 0) x -= w;
-      track.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
-      requestAnimationFrame(loop);
-    };
-    marquee.addEventListener("pointerenter", () => (hover = true));
-    marquee.addEventListener("pointerleave", () => (hover = false));
-    if (hasIO) {
-      new IntersectionObserver(([e]) => {
-        visible = e.isIntersecting;
-        if (visible && !running) { running = true; lastT = performance.now(); lastY = window.scrollY; requestAnimationFrame(loop); }
-      }).observe(marquee);
-    }
-  }
-
   // Process chain: run its looping link signal only while it is on screen
   const chain = $(".chain");
   if (chain && hasIO) new IntersectionObserver(([e]) => chain.classList.toggle("is-live", e.isIntersecting)).observe(chain);
@@ -173,7 +135,7 @@ function block1() {
       { g: "Navigate", k: "05", label: "Why choose us", run: go("#why") },
       { g: "Navigate", k: "06", label: "Our process", run: go("#process") },
       { g: "Navigate", k: "07", label: "Cost of the old way · calculator", run: go("#compare") },
-      { g: "Navigate", k: "08", label: "Featured projects", run: go("#work") },
+      { g: "Navigate", k: "08", label: "Industries and projects", run: go("#work") },
       { g: "Navigate", k: "09", label: "FAQ", run: go("#faq") },
       { g: "Navigate", k: "10", label: "Contact", run: go("#contact") },
       { g: "Actions", k: "→", label: "Start a project", run: () => { go("#contact")(); setTimeout(() => $("#f-name")?.focus({ preventScroll: true }), 800); } },

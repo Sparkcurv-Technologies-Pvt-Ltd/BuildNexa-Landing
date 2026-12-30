@@ -485,11 +485,9 @@ function block1() {
     $("[data-modal-cta]", modal).addEventListener("click", (e) => {
       e.preventDefault();
       closeProject();
-      const service = $("#f-service");
       const title = $("[data-modal-title]", modal).textContent;
-      const msg = $("#f-msg");
-      if (msg && !msg.value) msg.value = `We're interested in a project similar to ${title}.`;
-      if (service && !service.value) service.value = "Not sure yet";
+      const note = $("#f-note");
+      if (note && !note.value) note.value = `We're interested in a project similar to ${title}.`;
       if (window.bnScrollTo) window.bnScrollTo("#contact"); else $("#contact").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
       setTimeout(() => $("#f-name").focus({ preventScroll: true }), reduceMotion ? 0 : 900);
     });
@@ -502,14 +500,15 @@ function block1() {
   if (form) {
     const status = $("[data-form-status]", form);
     const label = $("[data-submit-label]", form);
+    const idleLabel = label.textContent;
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
     const rules = {
       name: (v) => (v.trim().length >= 2 ? "" : "Please enter your name."),
       email: (v) => (emailRe.test(v.trim()) ? "" : "Please enter a valid email address."),
       phone: (v) => (/^\+?[\d\s()-]{8,18}$/.test(v.trim()) ? "" : "Please enter a valid phone number."),
-      service: (v) => (v ? "" : "Please choose what you're interested in."),
-      message: (v) => (v.trim().length >= 10 ? "" : "Tell us a little more (at least 10 characters)."),
+      company: (v) => (v.trim().length >= 2 ? "" : "Please enter your company name."),
+      pain: (v) => (v ? "" : "Please choose what hurts most today."),
       consent: (_, el) => (el.checked ? "" : "Please confirm we may contact you."),
     };
 
@@ -570,11 +569,11 @@ function block1() {
           window.location.assign("/thank-you");
         } else {
           // No backend configured: hand off to the visitor's email client.
-          const subject = `Project enquiry — ${data.service}`;
+          const subject = `Demo request: ${data.company}`;
           const body = [
-            `Name: ${data.name}`, `Email: ${data.email}`, `Company: ${data.company || "-"}`,
-            `Phone: ${data.phone || "-"}`, `Interested in: ${data.service}`,
-            `Preferred contact: ${data.contact_pref || "-"}`, "", data.message,
+            `Name: ${data.name}`, `Email: ${data.email}`, `Phone: ${data.phone}`,
+            `Company: ${data.company}`, `Live sites: ${data.live_sites || "-"}`,
+            `What hurts most: ${data.pain}`, "", data.pain_note,
           ].join("\n");
           window.location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
           status.classList.add("is-ok");
@@ -587,7 +586,7 @@ function block1() {
         status.innerHTML = `Something went wrong. Please email us at <a href="mailto:${form.dataset.mailto}">${form.dataset.mailto}</a>.`;
       } finally {
         form.classList.remove("is-sending");
-        label.textContent = "Send message";
+        label.textContent = idleLabel;
       }
     });
   }

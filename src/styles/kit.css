@@ -31,8 +31,6 @@
 }
 .project:hover::after, .bento__item:hover::after { background-position: -50% 0; transition: background-position .9s var(--ease); }
 
-/* ---------- [React Bits] ScrollVelocity — marquee is JS-driven ---------- */
-.js .marquee.is-velocity .marquee__track { animation: none; will-change: transform; }
 
 /* ---------- [Aceternity] Spotlight ---------- */
 .spotlight {
@@ -213,13 +211,7 @@ kbd { font-family: var(--mono); font-size: .7rem; padding: 3px 7px; border-radiu
 }
 .local__title { font-size: clamp(1.7rem, 3vw, 2.6rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; margin: 14px 0 24px; }
 .local__title em { background: var(--metal); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.local__chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.local__chips li { padding: 8px 14px; border-radius: 999px; font-size: .86rem; background: rgba(254,254,254,.06); border: 1px solid rgba(254,254,254,.12); }
-.local__tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
-.local__tools li { display: grid; gap: 2px; padding: 16px; border-radius: 14px; background: rgba(254,254,254,.05); border: 1px solid rgba(254,254,254,.1); transition: border-color .3s, transform .5s var(--ease); }
-.local__tools li:hover { border-color: rgba(154,1,41,.5); transform: translateY(-3px); }
-.local__tools b { font-size: 1.05rem; letter-spacing: -0.02em; }
-.local__tools span { font-size: .78rem; color: var(--muted); }
+.local__lead { color: var(--muted); max-width: 48ch; }
 
 /* ---------- Compare: segmented switch + flipping rows ---------- */
 .compare__grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 4vw, 56px); align-items: start; }
@@ -273,7 +265,6 @@ kbd { font-family: var(--mono); font-size: .7rem; padding: 3px 7px; border-radiu
 
 @media (max-width: 900px) {
   .roles__panel, .local__inner, .compare__grid { grid-template-columns: 1fr; }
-  .local__tools { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 600px) {
   .calc__result { grid-template-columns: 1fr; }

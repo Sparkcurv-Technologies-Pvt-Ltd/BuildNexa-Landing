@@ -27,7 +27,7 @@ function block1() {
   function scrollToTarget(dest, { duration = 1.2 } = {}) {
     const el = typeof dest === "string" ? document.querySelector(dest) : dest;
     const y = typeof dest === "number" ? dest
-      : el ? el.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) : null;
+      : el ? el.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0) : null;
     if (y == null) return;
     const to = clamp(y, 0, maxScroll());
     if (reduceMotion) { window.scrollTo(0, to); return; }

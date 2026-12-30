@@ -270,7 +270,6 @@ em { font-style: normal; }
   margin: 26px 0 30px; max-width: 13ch;
 }
 .hero__lead { font-size: var(--fs-lead); color: var(--muted); max-width: 52ch; }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 44px; }
 
 .hero__float { position: absolute; inset: 0; z-index: 1; pointer-events: none; perspective: 1200px; }
 .float-card {
@@ -297,25 +296,9 @@ em { font-style: normal; }
 .bars i { flex: 1; height: var(--h); border-radius: 3px; background: linear-gradient(to top, rgba(154,1,41,.25), var(--blue)); transform-origin: bottom; animation: grow 1.6s var(--ease) both; }
 .bars i:nth-child(2) { animation-delay: .1s } .bars i:nth-child(3) { animation-delay: .2s } .bars i:nth-child(4) { animation-delay: .3s } .bars i:nth-child(5) { animation-delay: .4s } .bars i:nth-child(6) { animation-delay: .5s }
 
-.hero__meta {
-  position: absolute; left: 0; right: 0; bottom: 36px; z-index: 2;
-  display: flex; justify-content: space-between; align-items: center;
-  font-family: var(--mono); font-size: .72rem; color: var(--muted); letter-spacing: .12em; text-transform: uppercase;
-}
 .scroll-cue { display: flex; align-items: center; gap: 14px; }
 .scroll-cue__line { position: relative; width: 1px; height: 44px; background: var(--line-strong); overflow: hidden; }
 .scroll-cue__line::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 40%; background: var(--blue); animation: scrollcue 2s var(--ease-in-out) infinite; }
-
-/* ---------- Marquee ---------- */
-.marquee { border-block: 1px solid var(--line); padding: 26px 0; overflow: hidden; background: var(--bg); }
-.marquee__track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
-.marquee:hover .marquee__track { animation-play-state: paused; }
-.marquee__list { display: flex; flex: none; }
-.marquee__list li {
-  display: flex; align-items: center; gap: 48px; padding-right: 48px;
-  font-size: clamp(1.1rem, 2vw, 1.6rem); font-weight: 500; letter-spacing: -0.02em; color: var(--muted); white-space: nowrap;
-}
-.marquee__list li::after { content: ""; width: 8px; height: 8px; border: 1.5px solid var(--blue); transform: rotate(45deg); }
 
 /* ==========================================================================
    About (light section)
@@ -736,8 +719,6 @@ em { font-style: normal; }
   .form__row { grid-template-columns: 1fr; }
   .contact__details { grid-template-columns: 1fr; }
   .footer__top { grid-template-columns: 1fr; }
-  .hero__actions .btn { width: 100%; }
-  .hero__meta { bottom: 22px; }
   .cstate__row { grid-template-columns: 1fr 1fr; }
   .cstate__row .kpi:last-child { grid-column: span 2; }
   .chart { display: none; }
@@ -752,7 +733,7 @@ em { font-style: normal; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
   .js [data-reveal] { opacity: 1; transform: none; }
   .split-word > span { transform: none; opacity: 1; }
-  .marquee__track, .cta__marquee-track { animation: none; }
+  .cta__marquee-track { animation: none; }
 }
 
 /* ==========================================================================

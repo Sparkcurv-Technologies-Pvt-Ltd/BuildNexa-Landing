@@ -99,9 +99,9 @@ body { background: var(--c-navy); color: var(--c-offwhite); }
 
 /* Blur only where it matters — small elements stay flat */
 .chips li, .tag, .btn, .btn--ghost, .btn--primary, .btn--light, .socials a, .service-card__icon,
-.kpi, .flow__node, .chart, .cmp__row, .local__tools li, .local__chips li, .menu-toggle, .modal__close,
+.kpi, .flow__node, .chart, .cmp__row, .menu-toggle, .modal__close,
 .cmdk-trigger, .chips-field span, .acc, .pv__ui--dash, .pv__ui--flow i, .pv__ui--phone, .bento__item,
-.project, .float-card, .marquee, .newsletter {
+.project, .float-card, .newsletter {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
@@ -166,80 +166,38 @@ body { background: var(--c-navy); color: var(--c-offwhite); }
 @media (max-width: 1240px) { .cmdk-trigger { display: none; } }
 @media (max-width: 1100px) { .nav__link { padding: 8px 9px; font-size: .86rem; } }
 
-/* ---------- Hero ---------- */
-.hero { min-height: max(680px, 100svh); padding-top: calc(var(--header-h) + 64px); padding-bottom: 170px; justify-content: center; }
+/* ---------- Hero (headline left, demo form right) ---------- */
+.hero { min-height: max(680px, 100svh); padding-top: calc(var(--header-h) + 38px); padding-bottom: 40px; justify-content: center; }
 .hero__media { position: absolute; inset: -6% 0 0; z-index: -3; overflow: hidden; will-change: translate; }
-/* Mirrored and widened so the worker sits on the right, clear of the text panel */
-.hero__media img { width: 122%; max-width: none; height: 100%; object-fit: cover; object-position: 40% 45%; transform: scaleX(-1); }
 .hero__overlay {
   position: absolute; inset: 0; z-index: -2; pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(47,53,64, 0.94) 0%, rgba(47,53,64, 0.78) 34%, rgba(47,53,64, 0.35) 62%, rgba(47,53,64, 0.2) 100%),
+    linear-gradient(90deg, rgba(47,53,64, 0.94) 0%, rgba(47,53,64, 0.82) 45%, rgba(47,53,64, 0.45) 75%, rgba(47,53,64, 0.3) 100%),
     linear-gradient(180deg, rgba(47,53,64, 0.55) 0%, rgba(47,53,64, 0) 26%, rgba(47,53,64, 0) 62%, var(--c-navy) 100%);
 }
 .hero__vignette, .hero__glow, .spotlight, .hero__canvas, .hero__float, .skyline { display: none; }
-.hero__content { position: relative; z-index: 2; }
-.hero__panel {
-  max-width: 660px; padding: clamp(26px, 4vw, 48px);
-  background: var(--glass-panel-bg); border: 1px solid var(--glass-line); border-radius: var(--radius);
-  box-shadow: var(--shadow);
+.hero__grid {
+  position: relative; z-index: 2; display: grid; column-gap: clamp(32px, 4.5vw, 72px); row-gap: 26px;
+  grid-template: "copy form" 3fr "trust form" 2fr / minmax(0, 1fr) minmax(0, 540px);
 }
-.hero__title { font-size: clamp(2.5rem, 5.4vw, 4.6rem); line-height: 1; letter-spacing: -0.045em; margin: 22px 0 20px; max-width: 14ch; color: var(--c-white); }
-.hero__lead { color: rgba(254,254,254, 0.86); font-size: clamp(1rem, 1.2vw, 1.12rem); max-width: 50ch; }
-.hero__actions { margin-top: 30px; }
-.hero__trust { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--glass-line-soft); color: rgba(254,254,254, 0.86); }
+.hero__copy { grid-area: copy; align-self: end; }
+.hero__form { grid-area: form; align-self: center; scroll-margin-top: 32px; } /* lands clear of the floating header */
+.hero__trust { grid-area: trust; align-self: start; padding-top: 22px; border-top: 1px solid var(--glass-line-soft); color: rgba(254,254,254, 0.86); }
+.hero__title { letter-spacing: -0.045em; margin: 20px 0; max-width: none; color: var(--c-white); }
+.hero__lead { color: rgba(254,254,254, 0.86); font-size: clamp(1rem, 1.2vw, 1.12rem); max-width: 54ch; text-wrap: pretty; }
+.hero .eyebrow { text-wrap: balance; }
 .hero__trust li::before { background-color: rgba(154,1,41, 0.22); }
-.hero__meta { display: none; }
 .slash--hero { z-index: 1; opacity: .9; }
 
-/* Tablet & phone: photo shows above, panel starts lower so subject and text both stay clear */
+/* Tablet & phone: headline, text, form, then the proof points */
 @media (max-width: 1000px) {
-  .hero { min-height: auto; padding-top: calc(var(--header-h) + 30vh); padding-bottom: 140px; justify-content: flex-start; }
-  .hero__media { inset: 0 0 auto; height: 70vh; }
-  .hero__media img { width: 100%; transform: none; object-position: 55% 35%; }
-  .hero__overlay { background: linear-gradient(180deg, rgba(47,53,64, 0.45) 0%, rgba(47,53,64, 0.15) 30%, rgba(47,53,64, 0.7) 52%, var(--c-navy) 70%); }
+  .hero { min-height: auto; padding-top: calc(var(--header-h) + 48px); padding-bottom: 96px; justify-content: flex-start; }
+  .hero__grid { grid-template: "copy" auto "form" auto "trust" auto / minmax(0, 640px); justify-content: center; row-gap: 30px; }
+  .hero__content { animation: none; }
 }
 @media (max-width: 700px) {
-  .hero { padding-top: calc(var(--header-h) + 26vh); padding-bottom: 130px; }
-  .hero__media { height: 62vh; }
-  .hero__media img { object-position: 40% 28%; }
-  .hero__panel { padding: 24px 20px; }
-  .hero__title { font-size: clamp(2.1rem, 9.5vw, 2.8rem); }
   .slash--hero { width: 70px; height: 70px; }
 }
-
-/* ---------- Quick-access strip (connected glass panels) ---------- */
-.quick { position: relative; z-index: 4; margin-top: -110px; padding-bottom: clamp(48px, 7vw, 88px); }
-.quick__grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); overflow: hidden;
-  border-radius: var(--radius); border: 1px solid var(--glass-line);
-  background: rgba(47,53,64, 0.55); box-shadow: var(--shadow);
-}
-.quick__item {
-  display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; padding: clamp(20px, 2.4vw, 30px);
-  color: var(--c-offwhite); transition: background-color .35s var(--ease);
-}
-.quick__item + .quick__item { border-left: 1px solid var(--glass-line-soft); }
-.quick__item:hover { background: var(--glass-card-bg); }
-.quick__item b { display: block; font-size: 1.08rem; font-weight: 600; margin-bottom: 4px; }
-.quick__item > span:last-child > span { color: rgba(254,254,254, 0.78); font-size: .92rem; line-height: 1.5; }
-.quick__icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; border: 1px solid var(--glass-line); background: var(--glass-card-bg); }
-.quick__icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.quick__item--accent { background: var(--glass-red-bg); }
-.quick__item--accent:hover { background: rgba(154,1,41, 0.88); }
-.quick__item--accent > span:last-child > span { color: rgba(254,254,254, 0.92); }
-.quick__item--accent .quick__icon { background: rgba(254,254,254, 0.18); border-color: rgba(254,254,254, 0.4); }
-.quick__item:focus-visible { outline-offset: -4px; }
-@media (max-width: 860px) {
-  .quick { margin-top: -80px; }
-  .quick__grid { grid-template-columns: 1fr; }
-  .quick__item + .quick__item { border-left: 0; border-top: 1px solid var(--glass-line-soft); }
-}
-
-/* ---------- Marquee ---------- */
-.marquee { background: transparent; border-color: var(--glass-line-soft); box-shadow: none; }
-.marquee__list li { color: var(--c-slate); }
-.marquee__list li::after { border-color: var(--c-red); }
 
 /* ---------- About (light) ---------- */
 .about {
@@ -410,8 +368,6 @@ body { background: var(--c-navy); color: var(--c-offwhite); }
   .container { padding-inline: 16px; }
   .header__inner { gap: 10px; }
   .brand__name { font-size: 1.05rem; }
-  .hero__actions .btn { padding: 0 18px; }
-  .local__tools { grid-template-columns: 1fr; }
   .chips-field__opts { gap: 6px; }
 }
 
@@ -419,7 +375,7 @@ body { background: var(--c-navy); color: var(--c-offwhite); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .header, .service-card, .form, .modal, .cmdk, .toast,
   .console, .roles__panel, .calc, .acc, .project, .why, .footer { background: rgba(47,53,64, 0.96); }
-  .contact__info, .quick__item--accent { background: var(--c-red-deep); }
+  .contact__info { background: var(--c-red-deep); }
 }
 
 /* ==========================================================================
@@ -521,7 +477,6 @@ body { background: var(--c-navy); color: var(--c-offwhite); }
 .section-index::before, .service-card__link, .cmdk__item span, .sol-step__k { color: var(--c-mist); }
 .sol-step.is-active { border-left-color: var(--c-mist); }
 .roles__pain { border-left-color: var(--c-mist); }
-.marquee__list li::after { border-color: var(--c-mist); }
 .field input:focus ~ label, .field input:not(:placeholder-shown) ~ label,
 .field textarea:focus ~ label, .field textarea:not(:placeholder-shown) ~ label,
 .field select:focus ~ label, .field select:valid ~ label { color: var(--c-mist); }
@@ -570,7 +525,7 @@ body { background: var(--c-navy); color: var(--c-offwhite); }
 .hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .7s var(--ease); }
 .hero__video.is-hidden { opacity: 0; }
 .hero__pause {
-  position: absolute; right: clamp(16px, 3vw, 40px); bottom: 140px; z-index: 3;
+  position: absolute; right: clamp(16px, 3vw, 40px); bottom: 24px; z-index: 3;
   width: 44px; height: 44px; border-radius: 50%;
   background: var(--glass-card-bg); border: 1px solid var(--glass-line);
   -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur));
@@ -585,7 +540,6 @@ body { background: var(--c-navy); color: var(--c-offwhite); }
   border-color: transparent transparent transparent var(--c-snow);
 }
 .hero__pause:hover { background: var(--glass-panel-bg); }
-@media (max-width: 1000px) { .hero__pause { top: calc(var(--header-h) + 30px); bottom: auto; } }
 
 /* ---------- Typography: Bricolage Grotesque across the page ----------
    Bold (700) for display headings and big figures; medium (500) for card
@@ -604,7 +558,7 @@ body { font-optical-sizing: auto; }
 .section-title { line-height: 1.02; }
 
 .service-card h3, .sol-step h3, .roles__copy h3, .bento__item h3,
-.project h3, .about__col h3, .quick__item b, .acc summary, .calc h3,
+.project h3, .about__col h3, .acc summary, .calc h3,
 .kpi b, .calc__result b, .float-card__big, .toast__title, .contact__steps b {
   font-weight: 500; letter-spacing: -0.01em;
 }
@@ -614,8 +568,9 @@ body { font-optical-sizing: auto; }
   font-weight: 500;
 }
 .brand__name b { font-weight: 700; }
-/* Hero title per spec: 60px / 60px on desktop, scales down on small screens */
-.hero__title { font-size: clamp(2.2rem, 5vw, 60px); line-height: 1; }
+/* Hero title: 60px / 60px on wide screens, scales down on small screens */
+.hero__title { font-size: clamp(2.2rem, 4.2vw, 60px); line-height: 1; }
+.hero__title em { display: block; }
 /* Type scale: hero 60px is the largest; everything else steps down from it */
 .cta__title { font-size: clamp(2.2rem, 5vw, 60px); line-height: 1; }
 .section-title { font-size: clamp(2rem, 4vw, 52px); line-height: 1.04; }
@@ -624,23 +579,14 @@ body { font-optical-sizing: auto; }
 /* Body copy in Inter (same as the BuildNexa app); Bricolage stays for display & UI */
 :root { --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 body { font-family: var(--font-body); }
-h1, h2, h3, .btn, .nav__link, .brand__name, .badge, .roles__tab, .seg__btn, .quick__item b,
+h1, h2, h3, .btn, .nav__link, .brand__name, .badge, .roles__tab, .seg__btn,
 .acc summary, .kpi b, .calc__result b, .float-card__big, .stat dd, .footer__word,
-.mobile-menu__list a, .service-card__link, .toast__title, .contact__steps b, .marquee__list li,
+.mobile-menu__list a, .service-card__link, .toast__title, .contact__steps b,
 .chips-field span, .modal__stats dd, .cmdk__item, .cta__mail { font-family: var(--font); }
 
-/* Mobile/tablet hero: video fills the whole hero (no hard edge through the panel);
-   the overlay darkens toward the bottom so panel text stays readable */
+/* Tablet & phone: one even shade, because the text runs the full width */
 @media (max-width: 1000px) {
-  .hero__media { inset: 0; height: auto; }
-  .hero__overlay {
-    background: linear-gradient(180deg, rgba(47,53,64, 0.35) 0%, rgba(47,53,64, 0.2) 22%,
-      rgba(47,53,64, 0.7) 45%, rgba(47,53,64, 0.9) 70%, var(--c-navy) 100%);
-  }
-}
-@media (max-width: 1000px) {
-  /* darker charcoal glass so text never sits on a bright frame (e.g. a white helmet) */
-  .hero__panel { background: rgba(47,53,64, 0.6); }
+  .hero__overlay { background: linear-gradient(180deg, rgba(47,53,64, 0.78) 0%, rgba(47,53,64, 0.84) 60%, var(--c-navy) 100%); }
 }
 
 /* ---------- Office map (contact panel) ---------- */

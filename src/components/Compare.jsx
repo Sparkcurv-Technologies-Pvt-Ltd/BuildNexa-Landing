@@ -10,13 +10,21 @@ export default function Compare() {
             <div>
               <span className="section-index">07</span>
               <p className="eyebrow" data-reveal>The real cost of the old way</p>
-              <h2 id="compare-title" className="section-title" data-split>Spreadsheets break at <em>three sites.</em></h2>
+              <h2 id="compare-title" className="section-title" data-split>What could leakage <em>be costing you?</em></h2>
             </div>
-            <p className="section-lead" data-reveal>Most growing contractors run on Excel, registers and WhatsApp — until margins quietly leak between the cracks.</p>
+            <p className="section-lead" data-reveal>Untraced material. Subcontractor billing beyond measurement. Duplicate bills. Forgotten retention. Progress earned but never billed. Small losses, repeated across sites, quietly consume margin.</p>
           </div>
       
+          <ul className="points" data-reveal>
+            <li><b>Material</b><span>GRNs update stock and DPR together; every movement is costed to a project.</span></li>
+            <li><b>Subcontractors</b><span>Bills rise from measured JMR quantity, capped against the work order.</span></li>
+            <li><b>Billing</b><span>RA bills draw from cumulative progress, with retention and TDS applied by default.</span></li>
+            <li><b>Payments</b><span>Purchase bills are matched against PO and GRN before money leaves.</span></li>
+          </ul>
+
           <div className="compare__grid">
             <div className="compare__list" data-reveal>
+              <h3 className="sub-title">Spreadsheets break at three sites.</h3>
               <div className="seg" role="group" aria-label="Compare">
                 <span className="seg__ind" aria-hidden="true"></span>
                 <button type="button" className="seg__btn" aria-pressed="true" data-cmp="before">Spreadsheets &amp; WhatsApp</button>
@@ -33,19 +41,19 @@ export default function Compare() {
             </div>
       
             <form className="calc" data-calc data-reveal style={{ "--d": ".1s" }} onSubmit={(e) => e.preventDefault()}>
-              <h3>What could leakage be costing you?</h3>
-              <label className="calc__field"><span>Annual project value <output data-out="value">₹100 Cr</output></span>
-                <input type="range" name="value" min="10" max="1000" step="10" defaultValue="100"/></label>
-              <label className="calc__field"><span>Cost leakage (rework, idle stock, missed billing) <output data-out="leak">3%</output></span>
-                <input type="range" name="leak" min="1" max="8" step="0.5" defaultValue="3"/></label>
+              <h3>Find your number before it finds your margin.</h3>
+              <label className="calc__field"><span>Annual project value <output data-out="value">₹10 Cr</output></span>
+                <input type="range" name="value" min="10" max="1000" step="10" defaultValue="10"/></label>
+              <label className="calc__field"><span>Cost leakage (rework, idle stock, missed billing) <output data-out="leak">1%</output></span>
+                <input type="range" name="leak" min="1" max="8" step="0.5" defaultValue="1"/></label>
               <label className="calc__field"><span>Share you could recover with live controls <output data-out="rec">40%</output></span>
                 <input type="range" name="rec" min="10" max="80" step="5" defaultValue="40"/></label>
               <div className="calc__result">
-                <div><span>Estimated leakage / year</span><b data-res="leak">₹3 Cr</b></div>
-                <div className="calc__win"><span>Potential recovery / year</span><b data-res="rec">₹1.2 Cr</b></div>
+                <div><span>Estimated leakage / year</span><b data-res="leak">₹10 L</b></div>
+                <div className="calc__win"><span>Potential recovery / year</span><b data-res="rec">₹4 L</b></div>
               </div>
-              <p className="calc__note">Illustrative estimate from your inputs — not a quote or guarantee. On thin construction margins, a few percent of leakage can erase a project's profit.</p>
-              <a href="#contact" className="btn btn--primary" data-magnetic><span>Get a tailored estimate</span><svg className="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <p className="calc__note">Illustration only, by simple arithmetic. Your percentage is the number worth finding.</p>
+              <a href="#contact" className="btn btn--primary" data-magnetic><span>Book my walkthrough</span><svg className="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </form>
           </div>
         </div>
